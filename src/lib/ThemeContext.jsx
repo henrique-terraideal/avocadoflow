@@ -2,13 +2,15 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext({ theme: "light", toggleTheme: () => {}, setTheme: () => {} });
 
-const STORAGE_KEY = "bravo-tema";
+// Nova chave: descarta a preferência antiga herdada do sistema e abre no claro.
+const STORAGE_KEY = "bravo-tema-v2";
 
+// Padrão: modo claro, independente da preferência do sistema.
 function temaInicial() {
   if (typeof window === "undefined") return "light";
   const salvo = window.localStorage.getItem(STORAGE_KEY);
   if (salvo === "light" || salvo === "dark") return salvo;
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 export function ThemeProvider({ children }) {

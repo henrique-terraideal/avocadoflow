@@ -8,13 +8,14 @@ import NewRecordFAB from "./NewRecordFAB";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdmin } from "@/lib/permissoes";
 
-const CHAVE_RECOLHIDA = "bravo-sidebar-recolhida";
+const CHAVE_RECOLHIDA = "bravo-sidebar-recolhida-v2";
 
 export default function AppShell() {
   const { user } = useAuth();
   const admin = isAdmin(user);
+  // Padrão: menu recolhido. Só abre se o usuário tiver escolhido expandir antes.
   const [recolhida, setRecolhida] = useState(
-    () => typeof window !== "undefined" && window.localStorage.getItem(CHAVE_RECOLHIDA) === "1"
+    () => typeof window === "undefined" || window.localStorage.getItem(CHAVE_RECOLHIDA) !== "0"
   );
 
   const alternarSidebar = () => {
