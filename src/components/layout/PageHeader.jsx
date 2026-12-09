@@ -17,7 +17,7 @@ export default function PageHeader({
 }) {
   return (
     <div
-      className={`bg-primary text-primary-foreground px-4 md:px-8 py-5 rounded-b-3xl md:bg-transparent md:text-foreground md:rounded-none md:py-7 ${className}`}
+      className={`bg-primary text-primary-foreground px-4 md:px-8 py-4 rounded-b-3xl md:bg-transparent md:text-foreground md:rounded-none md:py-4 ${className}`}
     >
       <div className={`mx-auto w-full max-w-lg ${maxWidth} flex items-center justify-between gap-3`}>
         <div className="flex items-center gap-2 min-w-0">
@@ -30,11 +30,11 @@ export default function PageHeader({
               <ArrowLeft className="w-5 h-5" />
             </Link>
           )}
-          {Icon && <Icon className="w-5 h-5 md:w-6 md:h-6 shrink-0" />}
-          <div className="min-w-0">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight truncate">{title}</h1>
+          {Icon && <Icon className="w-5 h-5 shrink-0" />}
+          <div className="min-w-0 flex items-baseline gap-2 flex-wrap">
+            <h1 className="text-lg md:text-xl font-bold tracking-tight truncate">{title}</h1>
             {subtitle && (
-              <p className="text-primary-foreground/70 md:text-muted-foreground text-sm">{subtitle}</p>
+              <p className="text-primary-foreground/70 md:text-muted-foreground text-xs md:text-sm truncate">{subtitle}</p>
             )}
           </div>
         </div>
