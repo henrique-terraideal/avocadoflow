@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import OrchardMultiSelect from "@/components/field/OrchardMultiSelect";
 import PeriodSelector from "@/components/field/PeriodSelector";
 import { joinOrchards } from "@/lib/periods";
 import { validateHourMeters, persistMachineHourMeter } from "@/lib/hourMeter";
+import { raSelectorValueFromDetails } from "@/lib/raSelectorValue";
 
 export default function MeetingCardModal({ label, operators, operations, onClose, onSaved, onDelete }) {
   const queryClient = useQueryClient();
@@ -52,6 +53,33 @@ export default function MeetingCardModal({ label, operators, operations, onClose
     () => customFields.filter((f) => !f.input_stage || f.input_stage === "registration" || f.input_stage === "both"),
     [customFields]
   );
+
+  // Etiqueta criada a partir de uma RA: preenche o campo RA automaticamente
+  const raSeed = useMemo(
+    () => raSelectorValueFromDetails(label.additional_details, label.orchard_number),
+    [label.additional_details, label.orchard_number]
+  );
+
+  useEffect(() => {
+    if (!raSeed) return;
+    const seedInto = (setter, fields) => {
+      const raFields = fields.filter((f) => f.field_type === "ra_selector");
+      if (raFields.length === 0) return;
+      setter((prev) => {
+        const next = { ...prev };
+        let changed = false;
+        raFields.forEach((f) => {
+          if (!next[f.field_label]) {
+            next[f.field_label] = JSON.stringify(raSeed);
+            changed = true;
+          }
+        });
+        return changed ? next : prev;
+      });
+    };
+    seedInto(setCustomValues, planningFields);
+    seedInto(setRegValues, registrationFields);
+  }, [raSeed, planningFields, registrationFields]);
 
   const { data: orchardList = [] } = useQuery({
     queryKey: ["orchards"],
