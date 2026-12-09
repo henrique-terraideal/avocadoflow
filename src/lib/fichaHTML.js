@@ -146,11 +146,11 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       margin-bottom: 1.5mm;
     }
     .info-item {
-      font-size: 7.5pt;
-      padding: 0.6mm 0;
+      font-size: 8.5pt;
+      padding: 0.3mm 0;
     }
-    .info-label { font-weight: 700; display: block; font-size: 7pt; text-transform: uppercase; color: #555; }
-    .info-value { color: #000; font-weight: 700; }
+    .info-label { font-weight: 700; display: block; font-size: 7.5pt; text-transform: uppercase; color: #444; margin-bottom: 0.2mm; }
+    .info-value { color: #000; font-weight: 700; font-size: 8.5pt; line-height: 1.15; }
 
     .obs-box {
       background: #f4f4f4;
@@ -187,7 +187,7 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       color: #000;
     }
     .critical-text {
-      font-size: 7.5pt;
+      font-size: 8.5pt;
       font-weight: 800;
       color: #000;
       text-transform: uppercase;
@@ -278,7 +278,7 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       page-break-inside: avoid;
     }
     .safety-banner .safety-text {
-      font-size: 7.5pt;
+      font-size: 9pt;
       font-weight: 800;
       color: #fff;
       line-height: 1.25;
@@ -295,13 +295,15 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       margin: 0;
     }
     .epi-list li, .lembrete-list li {
-      font-size: 6.5pt;
-      line-height: 1.15;
-      padding: 0.15mm 0;
+      font-size: 8pt;
+      line-height: 1.25;
+      padding: 0.2mm 0;
       padding-left: 3.5mm;
       position: relative;
       color: #000;
+      break-inside: avoid;
     }
+    .epi-list { column-count: 2; column-gap: 4mm; }
     .epi-list li::before {
       content: "▪";
       position: absolute;
@@ -318,22 +320,23 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       background: #fff;
       border: 0.4mm solid #000;
       border-radius: 2mm;
-      padding: 1.2mm 1.5mm;
+      padding: 1mm 1.5mm;
     }
     .lembrete-box {
       background: #f4f4f4;
       border: 0.4mm solid #000;
       border-radius: 2mm;
-      padding: 1.2mm 1.5mm;
+      padding: 1mm 1.5mm;
     }
 
     .climate-box {
       background: #f4f4f4;
       border: 0.3mm solid #999;
       border-radius: 2mm;
-      padding: 1.2mm 2mm;
+      padding: 1mm 2mm;
       margin-bottom: 1mm;
-      font-size: 7pt;
+      font-size: 8.5pt;
+      font-weight: 600;
       color: #000;
     }
 
