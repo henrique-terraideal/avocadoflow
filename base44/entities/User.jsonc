@@ -11,6 +11,23 @@
       "default": "user",
       "description": "N\u00edvel de acesso: admin ou operador"
     },
+    "perfil_acesso": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "gestor",
+        "operador",
+        "visualizador"
+      ],
+      "default": "operador",
+      "description": "Perfil de acesso Bravo! (admin, gestor, operador ou visualizador)",
+      "enumColors": [
+        "green",
+        "yellow",
+        "blue",
+        "gray"
+      ]
+    },
     "linked_operator_id": {
       "type": "string",
       "description": "ID do operador vinculado a este usu\u00e1rio"

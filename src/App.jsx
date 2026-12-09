@@ -1,20 +1,22 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import { ThemeProvider } from '@/lib/ThemeContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import NewRecord from './pages/NewRecord';
 import Records from './pages/Records';
-import Admin from './pages/Admin';
+import Configuracoes from './pages/Configuracoes';
+import Ajuda from './pages/Ajuda';
 import AdminGuard from './components/admin/AdminGuard';
 import Planning from './pages/Planning';
 import Recommendations from './pages/Recommendations';
 import Profile from './pages/Profile';
 import DailyMeeting from './pages/DailyMeeting';
 import FichaExemplo from './pages/FichaExemplo';
-import AppLayout from './components/layout/AppLayout';
+import AppShell from './components/layout/AppShell';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -23,7 +25,7 @@ const AuthenticatedApp = () => {
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-muted border-t-primary rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -42,14 +44,16 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route element={<AppShell />}>
         <Route path="/" element={<NewRecord />} />
         <Route path="/registros" element={<Records />} />
         <Route path="/planejamento" element={<Planning />} />
         <Route path="/recomendacoes" element={<Recommendations />} />
-        <Route path="/admin" element={<AdminGuard><Admin /></AdminGuard>} />
+        <Route path="/configuracoes" element={<AdminGuard><Configuracoes /></AdminGuard>} />
+        <Route path="/admin" element={<Navigate to="/configuracoes" replace />} />
         <Route path="/reuniao" element={<AdminGuard><DailyMeeting /></AdminGuard>} />
         <Route path="/perfil" element={<Profile />} />
+        <Route path="/ajuda" element={<Ajuda />} />
       </Route>
       <Route path="/ficha-exemplo" element={<FichaExemplo />} />
       <Route path="*" element={<PageNotFound />} />
@@ -61,14 +65,16 @@ const AuthenticatedApp = () => {
 function App() {
 
   return (
-    <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <AuthenticatedApp />
-        </Router>
-        <Toaster />
-      </QueryClientProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <QueryClientProvider client={queryClientInstance}>
+          <Router>
+            <AuthenticatedApp />
+          </Router>
+          <Toaster />
+        </QueryClientProvider>
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

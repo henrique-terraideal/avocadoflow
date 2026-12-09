@@ -6,7 +6,6 @@ import { ptBR } from "date-fns/locale";
 import { Calendar, User, Wrench, TreePine, Clock, Trash2, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import BottomNav from "../components/field/BottomNav";
 import QuickActionFAB from "../components/QuickActionFAB";
 import RecordDetailModal from "../components/field/RecordDetailModal";
 import RADetailModal, { extractRAData } from "../components/field/RADetailModal";
@@ -216,7 +215,6 @@ export default function Records() {
       )}
 
       <QuickActionFAB />
-      <BottomNav />
     </div>
   );
 }

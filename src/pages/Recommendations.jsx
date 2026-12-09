@@ -9,7 +9,6 @@ import { RADetails } from "../components/planning/RASelectorField";
 import RAEditorModal from "../components/planning/RAEditorModal";
 import RAFilterBar from "../components/recommendations/RAFilterBar";
 import BulkEditModal from "../components/recommendations/BulkEditModal";
-import BottomNav from "../components/field/BottomNav";
 import QuickActionFAB from "../components/QuickActionFAB";
 import { buildFichaDocument, printHtmlDocument } from "@/lib/fichaHTML";
 import PageHeader from "@/components/layout/PageHeader";
@@ -415,7 +414,6 @@ export default function Recommendations() {
       }
 
       <QuickActionFAB />
-      <BottomNav />
 
       {showEditor &&
       <RAEditorModal
@@ -555,7 +553,7 @@ export function generateFichaHTML(item, isLast) {
       <div class="ficha-content">
       <!-- Header -->
       <div class="header">
-        <div class="header-left">BRAVO!</div>
+        <div class="header-left">BRAVO! | HARVEST TRACK</div>
         <div class="header-right">
           <div class="title">Ficha de Aplicação</div>
           <div class="subtitle">Recomendação Agronômica · ${formatDate(ra.date)}</div>

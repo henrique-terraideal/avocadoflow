@@ -74,12 +74,12 @@ export default function RAProductRow({ product, index, products, orchard, onChan
         </div>
         <div>
           <label className={labelClass}>Dose{product.unit ? ` (${product.unit})` : ""}</label>
-          <Input type="number" step="0.01" value={product.dose} onChange={(e) => onChange({ ...product, dose: e.target.value })} className="rounded-lg h-9" placeholder="0.0" />
+          <Input type="number" inputMode="decimal" step="0.01" value={product.dose} onChange={(e) => onChange({ ...product, dose: e.target.value })} className="rounded-lg h-9" placeholder="0.0" />
         </div>
         <div>
           <label className={labelClass}>Qtd. Total{product.unit ? ` (${product.unit})` : ""}</label>
           <div className="flex gap-1">
-            <Input type="number" step="0.01" value={product.total_quantity} onChange={(e) => onChange({ ...product, total_quantity: e.target.value })} className="rounded-lg h-9" placeholder="0.0" />
+            <Input type="number" inputMode="decimal" step="0.01" value={product.total_quantity} onChange={(e) => onChange({ ...product, total_quantity: e.target.value })} className="rounded-lg h-9" placeholder="0.0" />
             <Button type="button" variant="outline" size="icon" className="shrink-0 h-9 w-9" onClick={handleCalculate} title="Calcular">
               <Calculator className="w-3.5 h-3.5" />
             </Button>

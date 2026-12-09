@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { LogOut, Save, User, Loader2, RefreshCw } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import PageHeader from "@/components/layout/PageHeader";
-import BottomNav from "../components/field/BottomNav";
 
 export default function Profile() {
   const { toast } = useToast();
@@ -93,7 +92,6 @@ export default function Profile() {
         </Button>
       </div>
 
-      <BottomNav />
     </div>
   );
 }

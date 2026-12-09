@@ -1,0 +1,75 @@
+{
+  "name": "BaseConhecimentoArtigo",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "description": "T\u00edtulo do artigo"
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "Primeiros Passos",
+        "Recomenda\u00e7\u00f5es Agron\u00f4micas",
+        "Planejamento",
+        "Campo",
+        "M\u00e1quinas",
+        "Integra\u00e7\u00f5es",
+        "Configura\u00e7\u00f5es"
+      ],
+      "description": "Categoria do artigo na Central de Ajuda",
+      "enumColors": [
+        "green",
+        "green",
+        "yellow",
+        "blue",
+        "purple",
+        "pink",
+        "gray"
+      ]
+    },
+    "resumo": {
+      "type": "string",
+      "description": "Resumo curto exibido na busca"
+    },
+    "conteudo": {
+      "type": "string",
+      "description": "Conte\u00fado completo do artigo"
+    },
+    "tags": {
+      "type": "string",
+      "description": "Palavras-chave separadas por v\u00edrgula"
+    },
+    "ordem": {
+      "type": "number",
+      "description": "Ordem de exibi\u00e7\u00e3o"
+    },
+    "publicado": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se o artigo aparece na Central de Ajuda"
+    }
+  },
+  "required": [
+    "titulo",
+    "categoria"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

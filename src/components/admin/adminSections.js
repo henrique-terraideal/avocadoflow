@@ -1,105 +1,67 @@
 import {
+  Settings,
   Users,
-  ListChecks,
-  UserCog,
-  TreePine,
-  Layers,
-  MessageCircle,
-  Tractor,
-  FlaskConical,
-  HardHat,
-  Settings2,
-  History,
+  Database,
+  Sliders,
+  Plug,
+  GitBranch,
+  BookOpen,
 } from "lucide-react";
 
-export const ADMIN_GROUPS = [
+// As 7 seções oficiais de Configurações (Manual Bravo!)
+export const ADMIN_SECTIONS = [
+  {
+    id: "geral",
+    label: "Geral",
+    icon: Settings,
+    description: "Visão geral, versão atual, safra ativa e parâmetros globais",
+  },
+  {
+    id: "usuarios",
+    label: "Usuários e Permissões",
+    icon: Users,
+    description: "Convites e os quatro perfis de acesso",
+  },
   {
     id: "cadastros",
-    label: "Cadastros",
-    description: "Produtos, pomares, máquinas e operações",
-    items: [
-      {
-        id: "products",
-        label: "Produtos",
-        icon: FlaskConical,
-        description: "Produtos, princípios ativos e alvos",
-      },
-      {
-        id: "orchards",
-        label: "Pomares",
-        icon: TreePine,
-        description: "Pomares cadastrados e áreas",
-      },
-      {
-        id: "machinery",
-        label: "Máquinas e Implementos",
-        icon: Tractor,
-        description: "Tratores, implementos e especificações",
-      },
-      {
-        id: "operations",
-        label: "Operações",
-        icon: ListChecks,
-        description: "Operações disponíveis no campo",
-      },
-      {
-        id: "tipos-operacao",
-        label: "Tipos de Operação",
-        icon: HardHat,
-        description: "EPIs, lembretes e avisos críticos",
-      },
-    ],
+    label: "Cadastros Base",
+    icon: Database,
+    description: "Pomares, operadores, máquinas, produtos, operações e tipos",
   },
   {
-    id: "pessoas",
-    label: "Pessoas",
-    description: "Usuários e operadores de campo",
-    items: [
-      {
-        id: "users",
-        label: "Usuários",
-        icon: UserCog,
-        description: "Controle de acesso e permissões",
-      },
-      {
-        id: "operators",
-        label: "Operadores",
-        icon: Users,
-        description: "Operadores de campo e fotos",
-      },
-    ],
+    id: "regras",
+    label: "Regras do Aplicativo",
+    icon: Sliders,
+    description: "Modelos de operação e migração de períodos",
   },
   {
-    id: "sistema",
-    label: "Operações e Sistema",
-    description: "Templates, planilhas, migração e WhatsApp",
-    items: [
-      {
-        id: "templates",
-        label: "Templates de Operação",
-        icon: Layers,
-        description: "Campos customizados por operação",
-      },
-      {
-        id: "sheets",
-        label: "Planilha Google",
-        icon: Settings2,
-        description: "Integração e limpeza de dados",
-      },
-      {
-        id: "migration",
-        label: "Migração de Dados",
-        icon: History,
-        description: "Padronização de registros antigos",
-      },
-      {
-        id: "whatsapp",
-        label: "WhatsApp Agente",
-        icon: MessageCircle,
-        description: "Conexão do WhatsApp para Ação Rápida",
-      },
-    ],
+    id: "integracoes",
+    label: "Integrações e Agentes",
+    icon: Plug,
+    description: "Google Sheets e agente de WhatsApp",
+  },
+  {
+    id: "github",
+    label: "Sincronização GitHub",
+    icon: GitBranch,
+    description: "Confirmação do repositório ativo",
+  },
+  {
+    id: "conhecimento",
+    label: "Base de Conhecimento",
+    icon: BookOpen,
+    description: "Artigos da Central de Ajuda e histórico de versões",
   },
 ];
 
-export const ADMIN_ITEMS = ADMIN_GROUPS.flatMap((group) => group.items);
+// Compatibilidade com telas antigas que usavam grupos
+export const ADMIN_GROUPS = [
+  {
+    id: "configuracoes",
+    label: "Configurações",
+    description: "Seções administrativas do sistema",
+    items: ADMIN_SECTIONS,
+  },
+];
+
+export const ADMIN_ITEMS = ADMIN_SECTIONS;

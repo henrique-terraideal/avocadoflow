@@ -9,7 +9,6 @@ import FillTimesModal from "../components/planning/FillTimesModal";
 import { motion, AnimatePresence } from "framer-motion";
 import { format, addDays, subDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import BottomNav from "../components/field/BottomNav";
 import QuickActionFAB from "../components/QuickActionFAB";
 import LabelPreview from "../components/planning/LabelPreview";
 import PlanningForm from "../components/planning/PlanningForm";
@@ -501,7 +500,6 @@ export default function Planning() {
       )}
 
       <QuickActionFAB />
-      <BottomNav />
 
       {editingLabel && (
         <EditLabelModal

@@ -1,80 +1,108 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Design System Bravo! — Manual Oficial de Padronização
+   Fraunces (títulos) + Figtree (interface). Tokens em HSL. */
+
 @layer base {
   :root {
-    --font-inter: 'Inter', sans-serif;
-    --background: 140 20% 98%;
-    --foreground: 150 30% 10%;
+    --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
+    --font-inter: var(--font-body);
+
+    /* Light Mode */
+    --background: 100 22% 97%;
+    --foreground: 100 61% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 150 30% 10%;
+    --card-foreground: 100 61% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 150 30% 10%;
-    --primary: 142 50% 38%;
+    --popover-foreground: 100 61% 10%;
+    --primary: 101 100% 18%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 140 15% 93%;
-    --secondary-foreground: 150 30% 15%;
-    --muted: 140 10% 94%;
-    --muted-foreground: 150 10% 45%;
-    --accent: 38 90% 55%;
-    --accent-foreground: 38 90% 15%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 140 15% 88%;
-    --input: 140 15% 88%;
-    --ring: 142 50% 38%;
-    --chart-1: 142 50% 38%;
-    --chart-2: 38 90% 55%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --secondary: 97 20% 93%;
+    --secondary-foreground: 100 61% 10%;
+    --muted: 97 18% 94%;
+    --muted-foreground: 97 12% 40%;
+    --accent: 116 78% 67%;
+    --accent-foreground: 103 100% 11%;
+    --destructive: 6 65% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 97 21% 88%;
+    --input: 97 21% 88%;
+    --ring: 101 100% 18%;
+
+    /* Marca */
+    --brand: 103 100% 11%;
+    --brand-foreground: 116 78% 67%;
+    --success: 96 49% 46%;
+    --success-foreground: 0 0% 100%;
+    --warning: 116 78% 67%;
+    --warning-foreground: 103 100% 11%;
+    --info: 210 46% 67%;
+    --info-foreground: 103 100% 11%;
+
+    --chart-1: 96 49% 46%;
+    --chart-2: 116 78% 67%;
+    --chart-3: 101 100% 18%;
+    --chart-4: 210 46% 67%;
+    --chart-5: 6 65% 48%;
     --radius: 0.75rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --sidebar-background: 100 25% 98%;
+    --sidebar-foreground: 100 30% 18%;
+    --sidebar-primary: 101 100% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 97 20% 93%;
+    --sidebar-accent-foreground: 100 61% 10%;
+    --sidebar-border: 97 21% 88%;
+    --sidebar-ring: 101 100% 18%;
   }
 
   .dark {
-    --background: 150 20% 6%;
-    --foreground: 140 15% 95%;
-    --card: 150 20% 8%;
-    --card-foreground: 140 15% 95%;
-    --popover: 150 20% 8%;
-    --popover-foreground: 140 15% 95%;
-    --primary: 142 50% 45%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 150 15% 14%;
-    --secondary-foreground: 140 15% 95%;
-    --muted: 150 10% 14%;
-    --muted-foreground: 140 10% 55%;
-    --accent: 38 90% 55%;
-    --accent-foreground: 38 90% 95%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 150 15% 18%;
-    --input: 150 15% 18%;
-    --ring: 142 50% 45%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 98 65% 6%;
+    --foreground: 100 31% 94%;
+    --card: 99 64% 9%;
+    --card-foreground: 100 31% 94%;
+    --popover: 99 64% 9%;
+    --popover-foreground: 100 31% 94%;
+    --primary: 96 49% 46%;
+    --primary-foreground: 98 65% 6%;
+    --secondary: 97 30% 12%;
+    --secondary-foreground: 100 31% 94%;
+    --muted: 97 25% 13%;
+    --muted-foreground: 100 20% 68%;
+    --accent: 115 59% 15%;
+    --accent-foreground: 116 78% 67%;
+    --destructive: 6 83% 65%;
+    --destructive-foreground: 98 65% 6%;
+    --border: 97 49% 15%;
+    --input: 97 49% 15%;
+    --ring: 96 49% 46%;
+
+    --brand: 96 49% 46%;
+    --brand-foreground: 98 65% 6%;
+    --success: 96 49% 46%;
+    --success-foreground: 98 65% 6%;
+    --warning: 115 59% 15%;
+    --warning-foreground: 116 78% 67%;
+    --info: 210 46% 67%;
+    --info-foreground: 98 65% 6%;
+
+    --chart-1: 96 49% 46%;
+    --chart-2: 116 78% 67%;
+    --chart-3: 210 46% 67%;
+    --chart-4: 6 83% 65%;
+    --chart-5: 100 31% 94%;
+
+    --sidebar-background: 99 64% 8%;
+    --sidebar-foreground: 100 31% 94%;
+    --sidebar-primary: 96 49% 46%;
+    --sidebar-primary-foreground: 98 65% 6%;
+    --sidebar-accent: 97 30% 12%;
+    --sidebar-accent-foreground: 100 31% 94%;
+    --sidebar-border: 97 49% 15%;
+    --sidebar-ring: 96 49% 46%;
   }
 }
 
@@ -83,7 +111,30 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground font-inter;
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+    font-weight: 600;
+  }
+
+  /* Números operacionais sempre alinhados */
+  input[type='number'],
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .h-safe-area-bottom {
+    height: env(safe-area-inset-bottom, 0px);
   }
 }

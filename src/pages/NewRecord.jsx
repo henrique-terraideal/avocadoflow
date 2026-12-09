@@ -14,7 +14,6 @@ import QRScanner from "../components/field/QRScanner";
 import PendingRecordModal from "../components/field/PendingRecordModal";
 import RADetailModal from "../components/planning/RADetailModal";
 import { useOperationTemplate } from "@/hooks/useOperationTemplate";
-import BottomNav from "../components/field/BottomNav";
 import QuickActionFAB from "../components/QuickActionFAB";
 
 const todayStr = () => new Date().toISOString().split("T")[0];
@@ -595,7 +594,6 @@ export default function NewRecord() {
       {raDetailId && <RADetailModal raId={raDetailId} onClose={() => setRaDetailId(null)} />}
 
       <QuickActionFAB />
-      <BottomNav />
     </div>
   );
 }

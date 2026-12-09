@@ -200,6 +200,7 @@ function FieldInput({ field, value, onChange, onRASelected, readOnlyRA, selected
       {label}
       <Input
         type={field.field_type === "number" ? "number" : "text"}
+        inputMode={field.field_type === "number" ? "decimal" : undefined}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={field.field_label}
@@ -591,6 +592,7 @@ function HourMeterField({ value, onChange }) {
           <p className="text-xs text-muted-foreground mb-1">Inicial</p>
           <Input
             type="number"
+            inputMode="decimal"
             step="0.1"
             value={hm.start || ""}
             onChange={(e) => handleChange("start", e.target.value)}
@@ -602,6 +604,7 @@ function HourMeterField({ value, onChange }) {
           <p className="text-xs text-muted-foreground mb-1">Final</p>
           <Input
             type="number"
+            inputMode="decimal"
             step="0.1"
             value={hm.end || ""}
             onChange={(e) => handleChange("end", e.target.value)}

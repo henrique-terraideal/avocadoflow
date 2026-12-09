@@ -3,14 +3,14 @@ import { base44 } from "@/api/base44Client";
 import { ShieldX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { isAdmin } from "@/lib/permissoes";
 
 export default function AdminGuard({ children }) {
   const [status, setStatus] = useState("loading"); // loading | ok | denied
 
   useEffect(() => {
     base44.auth.me().then((user) => {
-      if (user?.role === "admin") setStatus("ok");
-      else setStatus("denied");
+      setStatus(isAdmin(user) ? "ok" : "denied");
     }).catch(() => setStatus("denied"));
   }, []);
 
@@ -28,9 +28,9 @@ export default function AdminGuard({ children }) {
         <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mb-4">
           <ShieldX className="w-8 h-8 text-destructive" />
         </div>
-        <h2 className="text-xl font-bold mb-2">Acesso restrito</h2>
+        <h2 className="font-heading text-xl font-bold mb-2">Acesso restrito</h2>
         <p className="text-muted-foreground mb-6">Esta área é exclusiva para administradores.</p>
-        <Link to="/"><Button className="rounded-xl">Voltar ao início</Button></Link>
+        <Link to="/"><Button className="rounded-xl h-11">Voltar ao início</Button></Link>
       </div>
     );
   }

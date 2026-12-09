@@ -1,0 +1,59 @@
+{
+  "name": "ConfiguracaoSistema",
+  "type": "object",
+  "properties": {
+    "safra_ativa": {
+      "type": "string",
+      "description": "Safra ativa exibida nos cabe\u00e7alhos (ex: 2025/2026)"
+    },
+    "versao_app": {
+      "type": "string",
+      "default": "1.1.0",
+      "description": "Vers\u00e3o atual do aplicativo"
+    },
+    "github_sincronizado": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se a sincroniza\u00e7\u00e3o ativa com o GitHub foi confirmada"
+    },
+    "github_repositorio": {
+      "type": "string",
+      "description": "Reposit\u00f3rio confirmado (ex: organizacao/harvest-track-go)"
+    },
+    "github_branch": {
+      "type": "string",
+      "default": "main",
+      "description": "Branch confirmada"
+    },
+    "github_verificado_em": {
+      "type": "string",
+      "description": "Data/hora da \u00faltima confirma\u00e7\u00e3o de sincroniza\u00e7\u00e3o"
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es gerais da configura\u00e7\u00e3o"
+    }
+  },
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

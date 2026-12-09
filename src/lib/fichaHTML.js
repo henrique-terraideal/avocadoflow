@@ -39,7 +39,7 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       padding-bottom: 1.5mm;
       margin-bottom: 2mm;
     }
-    .header-left { font-size: 13pt; font-weight: 900; color: #000; letter-spacing: -0.5px; }
+    .header-left { font-family: Georgia, 'Times New Roman', serif; font-size: 12pt; font-weight: 700; color: #000; letter-spacing: 0.4px; }
     .header-right { text-align: right; }
     .header-right .title { font-size: 9.5pt; font-weight: 700; color: #000; text-transform: uppercase; }
     .header-right .subtitle { font-size: 7pt; color: #444; margin-top: 0.5mm; }
