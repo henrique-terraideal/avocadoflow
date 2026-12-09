@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { HelpCircle, Search, ChevronDown, History, BookOpen, MessageCircleQuestion } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
-import { ARTIGOS, CATEGORIAS, CHANGELOG, FAQ, VERSAO_APP, buscarNaBase } from "@/lib/base-conhecimento-dados";
+import { ARTIGOS, CATEGORIAS, CHANGELOG, FAQ, VERSAO_APP, normalizarTexto } from "@/lib/base-conhecimento-dados";
 
 const ABAS = [
   { id: "modulos", label: "Módulos", icon: BookOpen },
@@ -39,10 +39,10 @@ export default function Ajuda() {
   }, [extras]);
 
   const resultados = useMemo(() => {
-    const termo = buscarNaBase(busca).trim();
+    const termo = normalizarTexto(busca).trim();
     let lista = termo
       ? todosArtigos.filter((artigo) =>
-          buscarNaBase([artigo.titulo, artigo.resumo, artigo.tags, artigo.conteudo.join(" ")].join(" ")).includes(termo)
+          normalizarTexto([artigo.titulo, artigo.resumo, artigo.tags, artigo.conteudo.join(" ")].join(" ")).includes(termo)
         )
       : todosArtigos;
 
@@ -53,9 +53,9 @@ export default function Ajuda() {
   }, [busca, categoria, todosArtigos]);
 
   const faqFiltrada = useMemo(() => {
-    if (!busca.trim()) return FAQ;
-    const termo = buscarNaBase(busca);
-    return FAQ.filter((item) => buscarNaBase(`${item.pergunta} ${item.resposta}`).includes(termo));
+    const termo = normalizarTexto(busca).trim();
+    if (!termo) return FAQ;
+    return FAQ.filter((item) => normalizarTexto(`${item.pergunta} ${item.resposta}`).includes(termo));
   }, [busca]);
 
   return (
