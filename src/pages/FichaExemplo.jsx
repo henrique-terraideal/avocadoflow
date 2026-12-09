@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, FileText, Printer } from "lucide-react";
+import { FileText, Printer } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { generateFichaHTML } from "@/pages/Recommendations";
 import { buildFichaDocument, printHtmlDocument } from "@/lib/fichaHTML";
@@ -153,20 +153,13 @@ export default function FichaExemplo() {
 
   return (
     <div className="min-h-screen bg-muted/40 pb-10">
-      <div className="bg-primary text-primary-foreground px-4 py-5 rounded-b-3xl">
-        <div className="max-w-4xl mx-auto flex items-center gap-3">
-          <Link to="/recomendacoes">
-            <button className="p-2 rounded-xl hover:bg-white/10 transition-colors">
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-          </Link>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold flex items-center gap-2">
-              <FileText className="w-5 h-5" />
-              Ficha de Exemplo
-            </h1>
-            <p className="text-primary-foreground/70 text-sm">RA fictícia com 8 produtos</p>
-          </div>
+      <PageHeader
+        backTo="/recomendacoes"
+        icon={FileText}
+        title="Ficha de Exemplo"
+        subtitle="RA fictícia com 8 produtos"
+        maxWidth="md:max-w-4xl"
+        actions={
           <Button
             variant="secondary"
             className="rounded-xl gap-2 shrink-0"
@@ -175,8 +168,8 @@ export default function FichaExemplo() {
             <Printer className="w-4 h-4" />
             Imprimir
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       <div className="max-w-[210mm] mx-auto px-4 py-4">
         <p className="text-xs text-muted-foreground mb-3">

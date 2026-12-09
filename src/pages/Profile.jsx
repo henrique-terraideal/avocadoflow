@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LogOut, Save, User, Loader2, RefreshCw } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import PageHeader from "@/components/layout/PageHeader";
 import BottomNav from "../components/field/BottomNav";
 
 export default function Profile() {
@@ -32,14 +33,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 rounded-b-3xl">
-        <div className="mx-auto w-full max-w-lg md:max-w-2xl flex items-center gap-3">
-          <div>
-            <h1 className="text-xl md:text-2xl font-bold">Meu Perfil</h1>
-            <p className="text-primary-foreground/70 text-sm">Edite suas informações</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader title="Meu Perfil" subtitle="Edite suas informações" maxWidth="md:max-w-2xl" />
 
       <div className="mx-auto w-full max-w-lg md:max-w-2xl px-4 md:px-8 py-8 space-y-6">
         {/* Avatar */}

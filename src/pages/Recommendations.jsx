@@ -12,6 +12,7 @@ import BulkEditModal from "../components/recommendations/BulkEditModal";
 import BottomNav from "../components/field/BottomNav";
 import QuickActionFAB from "../components/QuickActionFAB";
 import { buildFichaDocument, printHtmlDocument } from "@/lib/fichaHTML";
+import PageHeader from "@/components/layout/PageHeader";
 
 export default function Recommendations() {
   const { toast } = useToast();
@@ -200,17 +201,7 @@ export default function Recommendations() {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 rounded-b-3xl">
-        <div className="mx-auto w-full max-w-lg md:max-w-[1400px] flex items-center gap-3">
-          <div className="flex-1">
-            <h1 className="text-xl md:text-2xl font-bold flex items-center gap-2">
-              <Leaf className="w-5 h-5" />
-              Recomendações Agronômicas
-            </h1>
-            <p className="text-primary-foreground/70 text-sm">Safra 2025/2026</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader icon={Leaf} title="Recomendações Agronômicas" subtitle="Safra 2025/2026" />
 
       <div className="mx-auto w-full max-w-lg md:max-w-[1400px] px-4 md:px-8 py-4 space-y-4">
         {/* Search + Actions */}

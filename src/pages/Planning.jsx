@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Printer, Plus, Trash2, ClipboardList, ChevronLeft, ChevronRight, CheckSquare, Square, Pencil, Clock, CalendarDays } from "lucide-react";
 import EditLabelModal from "../components/planning/EditLabelModal";
+import PageHeader from "@/components/layout/PageHeader";
 import FillTimesModal from "../components/planning/FillTimesModal";
 import { motion, AnimatePresence } from "framer-motion";
 import { format, addDays, subDays } from "date-fns";
@@ -352,14 +353,13 @@ export default function Planning() {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-4 py-5 rounded-b-3xl">
-        <div className="mx-auto w-full max-w-lg md:max-w-5xl flex items-center justify-between">
-          <div>
-            <h1 className="text-xl md:text-2xl font-bold">Planejamento</h1>
-            <p className="text-primary-foreground/70 text-sm">Crie etiquetas para impressão</p>
-          </div>
-          {selectedIds.size > 0 && (
-            <div className="flex items-center gap-2">
+      <PageHeader
+        title="Planejamento"
+        subtitle="Crie etiquetas para impressão"
+        maxWidth="md:max-w-5xl"
+        actions={
+          selectedIds.size > 0 && (
+            <>
               <Button variant="secondary" size="sm" onClick={() => setShowBulkReschedule(true)} className="rounded-xl gap-2">
                 <CalendarDays className="w-4 h-4" />
                 Reagendar ({selectedIds.size})
@@ -368,10 +368,10 @@ export default function Planning() {
                 <Printer className="w-4 h-4" />
                 Imprimir
               </Button>
-            </div>
-          )}
-        </div>
-      </div>
+            </>
+          )
+        }
+      />
 
       {/* Filtro de data */}
       <div className="mx-auto w-full max-w-lg md:max-w-5xl px-4 md:px-8 pt-4">

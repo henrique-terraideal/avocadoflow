@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { ChevronLeft, ChevronRight, Loader2, Monitor, Users, Plus, Trash2, UserCog } from "lucide-react";
 import { startOfWeek, addDays, subWeeks, addWeeks, format } from "date-fns";
+import PageHeader, { headerActionClass } from "@/components/layout/PageHeader";
 import { ptBR } from "date-fns/locale";
 import MeetingCard, { STATUS_STYLES } from "@/components/daily-meeting/MeetingCard";
 import MeetingCardModal from "@/components/daily-meeting/MeetingCardModal";
@@ -161,39 +162,38 @@ export default function DailyMeeting() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-6 py-4 rounded-b-3xl">
-        <div className="max-w-[1400px] mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Monitor className="w-6 h-6" />
-            <div>
-              <h1 className="text-xl font-bold">Reunião Diária</h1>
-              <p className="text-primary-foreground/70 text-sm">Visão da semana · operações planejadas, executadas e pendentes</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
+      <PageHeader
+        icon={Monitor}
+        title="Reunião Diária"
+        subtitle="Visão da semana · operações planejadas, executadas e pendentes"
+        actions={
+          <>
             <button
               onClick={() => setShowOperators(true)}
-              className="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors text-sm font-medium"
+              className={headerActionClass}
               title="Adicionar ou retirar operadores do quadro"
             >
               <UserCog className="w-4 h-4" />
               Operadores
             </button>
-            <button onClick={goPrev} className="p-2 rounded-xl bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors">
+            <button onClick={goPrev} className={`${headerActionClass} px-2`}>
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <div className="text-center min-w-[180px]">
+            <div className="text-center min-w-[140px] md:min-w-[180px]">
               <p className="text-sm font-semibold">{weekLabel}</p>
-              <button onClick={goToday} className="text-xs text-primary-foreground/70 hover:text-primary-foreground underline underline-offset-2">
+              <button
+                onClick={goToday}
+                className="text-xs text-primary-foreground/70 hover:text-primary-foreground md:text-muted-foreground md:hover:text-foreground underline underline-offset-2"
+              >
                 Ir para hoje
               </button>
             </div>
-            <button onClick={goNext} className="p-2 rounded-xl bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors">
+            <button onClick={goNext} className={`${headerActionClass} px-2`}>
               <ChevronRight className="w-5 h-5" />
             </button>
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {/* Legenda */}
       <div className="max-w-[1400px] mx-auto px-6 pt-4 flex items-center gap-4 text-xs">

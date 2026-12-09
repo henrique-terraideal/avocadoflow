@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { QrCode, Play, Pause, Check, Loader2, Leaf, Clock, Trees, CalendarDays } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import PageHeader from "@/components/layout/PageHeader";
 import { useToast } from "@/components/ui/use-toast";
 import { format } from "date-fns";
 
@@ -362,14 +363,12 @@ export default function NewRecord() {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 pb-8 rounded-b-3xl">
-        <div className="mx-auto w-full max-w-lg md:max-w-2xl flex items-center justify-between">
-          <div>
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Boletim de Serviços</h1>
-            <p className="text-primary-foreground/70 text-sm">
-              {selectedOperator ? `Olá, ${selectedOperator.name.split(" ")[0]}` : "Boletim de Serviços"}
-            </p>
-          </div>
+      <PageHeader
+        title="Boletim de Serviços"
+        subtitle={selectedOperator ? `Olá, ${selectedOperator.name.split(" ")[0]}` : "Selecione a atividade"}
+        maxWidth="md:max-w-2xl"
+        className="pb-8"
+        actions={
           <Button
             variant="secondary"
             size="sm"
@@ -379,8 +378,8 @@ export default function NewRecord() {
             <QrCode className="w-4 h-4" />
             QR Code
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       <div className="mx-auto w-full max-w-lg md:max-w-2xl px-4 -mt-3 space-y-4">
         {/* Seletor (operador admin + atividades) */}

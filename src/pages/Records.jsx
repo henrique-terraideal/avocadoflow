@@ -11,6 +11,7 @@ import QuickActionFAB from "../components/QuickActionFAB";
 import RecordDetailModal from "../components/field/RecordDetailModal";
 import RADetailModal, { extractRAData } from "../components/field/RADetailModal";
 import RecordsFilterBar from "../components/field/RecordsFilterBar";
+import PageHeader from "@/components/layout/PageHeader";
 import { formatPeriods, formatOrchards } from "@/lib/periods";
 
 const normalize = (str) => {
@@ -96,14 +97,7 @@ export default function Records() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 rounded-b-3xl">
-        <div className="mx-auto w-full max-w-lg md:max-w-[1400px] flex items-center gap-3">
-          <div>
-            <h1 className="text-xl md:text-2xl font-bold">Registros</h1>
-            <p className="text-primary-foreground/70 text-sm">{records.length} registros</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader title="Registros" subtitle={`${records.length} registros`} />
 
       <div className="mx-auto w-full max-w-lg md:max-w-[1400px] px-4 md:px-8 py-6 space-y-6">
         {!isLoading && records.length > 0 && (
