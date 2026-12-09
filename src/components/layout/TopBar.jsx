@@ -16,7 +16,7 @@ export default function TopBar({ user }) {
       {/* Mobile: 56px */}
       <div className="md:hidden h-14 px-3 flex items-center gap-2">
         <Link to="/" className="flex items-center min-w-0 flex-1">
-          <LogoBravo appName="Harvest Track" height={30} className="max-w-full" />
+          <LogoBravo height={28} className="max-w-full" />
         </Link>
 
         <Link

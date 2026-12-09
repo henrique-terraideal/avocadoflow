@@ -39,7 +39,7 @@ export default function Sidebar({ admin, recolhida, onToggle }) {
           {recolhida ? (
             <span className="text-brand font-heading font-bold text-2xl">B!</span>
           ) : (
-            <LogoBravo appName="Harvest Track" height={30} />
+            <LogoBravo height={28} />
           )}
         </Link>
       </div>

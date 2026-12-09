@@ -7,7 +7,7 @@ export default function AuthLayout({ icon: Icon, title, subtitle, footer, childr
     <div className="min-h-screen flex items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-6">
-          <LogoBravo height={38} showDivider={false} />
+          <LogoBravo height={40} />
         </div>
 
         <div className="text-center mb-8">
