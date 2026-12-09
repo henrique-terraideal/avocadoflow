@@ -365,7 +365,7 @@ export default function NewRecord() {
       <div className="bg-primary text-primary-foreground px-4 py-5 pb-8 rounded-b-3xl">
         <div className="max-w-lg mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold tracking-tight">HP Avocado</h1>
+            <h1 className="text-xl font-bold tracking-tight">BRAVO!</h1>
             <p className="text-primary-foreground/70 text-sm">
               {selectedOperator ? `Olá, ${selectedOperator.name.split(" ")[0]}` : "Boletim de Serviços"}
             </p>

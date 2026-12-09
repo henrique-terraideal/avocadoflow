@@ -60,7 +60,7 @@ export default function LabelPreview({ label, compact, forPrint }) {
     return (
       <div className="label-page" style={{ width: "80mm", maxWidth: "80mm" }}>
         <div style={{ borderBottom: "2px solid #1a7a3a", paddingBottom: "2mm", marginBottom: "3mm", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div className="label-title">HP Avocado</div>
+          <div className="label-title">BRAVO!</div>
           <div className="label-subtitle">Boletim Diário de Serviços</div>
         </div>
 

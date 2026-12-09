@@ -568,7 +568,7 @@ export function generateFichaHTML(item, isLast) {
       <div class="ficha-content">
       <!-- Header -->
       <div class="header">
-        <div class="header-left">HP AVOCADO</div>
+        <div class="header-left">BRAVO!</div>
         <div class="header-right">
           <div class="title">Ficha de Aplicação</div>
           <div class="subtitle">Recomendação Agronômica · ${formatDate(ra.date)}</div>
@@ -741,7 +741,7 @@ export function generateFichaHTML(item, isLast) {
 
       <!-- Footer -->
       <div class="footer">
-        HP Avocado · AvocadoFlow · RA ${ra.code || ''} · Gerado em ${new Date().toLocaleDateString('pt-BR')}
+        BRAVO! · AvocadoFlow · RA ${ra.code || ''} · Gerado em ${new Date().toLocaleDateString('pt-BR')}
       </div>
     </div>
   `;

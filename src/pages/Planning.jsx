@@ -293,7 +293,7 @@ export default function Planning() {
       return `
         <div class="label-page">
           <div style="border-bottom:2px solid #1a7a3a;padding-bottom:2mm;margin-bottom:3mm;display:flex;justify-content:space-between;align-items:center;">
-            <div class="label-title">HP Avocado</div>
+            <div class="label-title">BRAVO!</div>
             <div class="label-subtitle">Boletim Diário de Serviços</div>
           </div>
           <div style="font-size:16pt;font-weight:900;color:#111;line-height:1.2;margin-bottom:2mm;">${label.operator_name}</div>
@@ -317,7 +317,7 @@ export default function Planning() {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Etiquetas HP Avocado</title>
+    <title>Etiquetas BRAVO!</title>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body { background: white; }

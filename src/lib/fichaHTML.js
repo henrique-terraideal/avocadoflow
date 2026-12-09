@@ -7,7 +7,7 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fichas de Aplicação — HP Avocado</title>
+  <title>Fichas de Aplicação — BRAVO!</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: white; font-family: Arial, Helvetica, sans-serif; color: #000; }
