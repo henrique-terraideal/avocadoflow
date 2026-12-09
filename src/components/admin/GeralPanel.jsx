@@ -44,7 +44,7 @@ export default function GeralPanel() {
   }
 
   const cards = [
-    { icon: Leaf, label: "Versão atual", valor: `v${config?.versao_app || VERSAO_APP}` },
+    { icone: Leaf, label: "Versão atual", valor: `v${config?.versao_app || VERSAO_APP}` },
     { icone: CalendarDays, label: "Safra ativa", valor: config?.safra_ativa || "—" },
     {
       icone: GitBranch,
