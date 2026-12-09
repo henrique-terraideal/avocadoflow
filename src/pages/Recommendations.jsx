@@ -190,13 +190,20 @@ export default function Recommendations() {
     body { background: white; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; }
     .ficha-page {
       width: 210mm;
-      min-height: 297mm;
+      height: 296mm;
       max-width: 210mm;
-      padding: 7mm 12mm;
+      padding: 0;
+      overflow: hidden;
       page-break-after: always;
+      break-after: page;
       position: relative;
     }
-    .ficha-page:last-child { page-break-after: auto; }
+    .ficha-page:last-child { page-break-after: auto; break-after: auto; }
+    .ficha-content {
+      width: 210mm;
+      padding: 7mm 12mm;
+      transform-origin: top left;
+    }
     @media print {
       @page { size: A4 portrait; margin: 0; }
       body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -517,15 +524,23 @@ export default function Recommendations() {
 ${fichasHtml}
 <script>
 window.addEventListener('load', function () {
-  var MM_PER_PX = 25.4 / 96;
+  // Comprime o conteúdo de cada ficha para caber sempre em uma única folha A4
   document.querySelectorAll('.ficha-page').forEach(function (page) {
-    var heightMm = page.scrollHeight * MM_PER_PX;
-    if (heightMm > 297.5) {
-      var factor = Math.max(0.62, 296 / heightMm);
-      page.style.zoom = factor.toFixed(3);
+    var content = page.querySelector('.ficha-content');
+    var footer = page.querySelector('.footer');
+    if (!content) return;
+    var avail = page.clientHeight - (footer ? footer.offsetHeight + 14 : 0);
+    var scale = 1;
+    for (var i = 0; i < 8; i++) {
+      var h = content.offsetHeight;
+      if (h <= avail) break;
+      scale = Math.max(0.2, scale * (avail / h) * 0.985);
+      content.style.transform = 'scale(' + scale + ')';
+      content.style.width = (210 / scale).toFixed(2) + 'mm';
     }
+    if (scale < 1) content.style.transform = 'scale(' + scale + ')';
   });
-  setTimeout(function () { window.print(); }, 150);
+  setTimeout(function () { window.print(); }, 250);
 });
 <\/script>
 </body>
@@ -918,6 +933,7 @@ function generateFichaHTML(item, isLast) {
 
   return `
     <div class="ficha-page">
+      <div class="ficha-content">
       <!-- Header -->
       <div class="header">
         <div class="header-left">HP AVOCADO</div>
@@ -984,12 +1000,6 @@ function generateFichaHTML(item, isLast) {
       </div>
       ` : ''}
 
-      <!-- Machine / Tractor / Implement -->
-      ${machineItems.length > 0 ? `
-      <div class="section-title">Maquinário · Trator · Implemento</div>
-      ${machineHtml}
-      ` : ''}
-
       <!-- Application Observations -->
       ${ra.application_observations ? `
       <div class="section-title">Observações da Aplicação</div>
@@ -1045,6 +1055,12 @@ function generateFichaHTML(item, isLast) {
         </div>
       </div>
 
+      <!-- Machine / Tractor / Implement -->
+      ${machineItems.length > 0 ? `
+      <div class="section-title">Maquinário · Trator · Implemento</div>
+      ${machineHtml}
+      ` : ''}
+
       <!-- Climate Conditions -->
       ${ra.climate_conditions ? `
       <div class="section-title">Condições Climáticas Ideais</div>
@@ -1089,6 +1105,8 @@ function generateFichaHTML(item, isLast) {
         <div class="shield">🛡️</div>
         <div class="safety-text">Foque completamente na sua segurança; sua vida é nosso maior patrimônio.</div>
       </div>
+
+      </div><!-- /ficha-content -->
 
       <!-- Footer -->
       <div class="footer">
