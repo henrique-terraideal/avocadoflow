@@ -1,15 +1,15 @@
 {
-  "name": "Rolagem Di\u00e1ria de Atividades Pendentes",
   "description": "",
+  "name": "Rolagem Di\u00e1ria de Atividades Pendentes",
   "trigger": {
     "condition": null,
     "config": {
       "trigger_type": "scheduled",
       "events": [],
       "schedule_mode": "recurring",
-      "cron_expression": "0 6 * * *",
+      "cron_expression": "0 8 * * *",
       "one_time_date": null,
-      "timezone": "UTC",
+      "timezone": "America/Sao_Paulo",
       "interval_value": null,
       "interval_unit": null,
       "interval_anchor": null,
