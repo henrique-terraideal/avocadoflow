@@ -303,32 +303,62 @@ export default function Recommendations() {
       gap: 3mm;
     }
 
-    .tank-section {
-      margin: 2mm 0;
+    .manual-section {
+      margin: 2.5mm 0;
       page-break-inside: avoid;
     }
-    .tank-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
+    .manual-grid {
+      display: grid;
+      gap: 2mm 3mm;
+      margin-bottom: 2mm;
     }
-    .tank-table th {
-      background: #1a7a3a;
-      color: white;
-      font-size: 7pt;
-      font-weight: 700;
+    .manual-grid.cols-2 { grid-template-columns: 42mm 1fr; }
+    .manual-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .manual-label {
+      display: block;
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: #1a7a3a;
       text-transform: uppercase;
-      padding: 1mm;
-      text-align: center;
-      border: 0.5mm solid #1a7a3a;
       letter-spacing: 0.3px;
+      margin-bottom: 1mm;
     }
-    .tank-cell {
-      width: 25%;
-      height: 5mm;
+    .manual-hint {
+      font-size: 6.5pt;
+      font-weight: 600;
+      color: #777;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .manual-box {
+      height: 10mm;
       border: 0.5mm solid #1a7a3a;
-      text-align: center;
-      vertical-align: middle;
+      border-radius: 1.5mm;
+      background: #fcfefc;
+    }
+    .manual-box.obs {
+      height: 16mm;
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 4.9mm, #d8e6dc 4.9mm, #d8e6dc 5mm);
+    }
+    .tank-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.2mm;
+    }
+    .tank-slot {
+      position: relative;
+      height: 11mm;
+      border: 0.5mm solid #1a7a3a;
+      border-radius: 1.5mm;
+      background: #f7fbf8;
+    }
+    .tank-num {
+      position: absolute;
+      top: 0.4mm;
+      left: 0.8mm;
+      font-size: 6.5pt;
+      font-weight: 800;
+      color: #1a7a3a;
     }
     .critical-icon {
       font-size: 13pt;
@@ -413,19 +443,6 @@ export default function Recommendations() {
       font-size: 7.5pt;
       color: #555;
     }
-
-    .qr-section {
-      display: flex;
-      align-items: center;
-      gap: 4mm;
-      margin-top: 2.5mm;
-      padding-top: 2.5mm;
-      border-top: 1px dashed #ccc;
-      page-break-inside: avoid;
-    }
-    .qr-img { width: 22mm; height: 22mm; }
-    .qr-text { font-size: 7pt; color: #777; }
-    .qr-text strong { display: block; font-size: 8pt; color: #1a7a3a; margin-bottom: 0.5mm; }
 
     .footer {
       position: absolute;
@@ -733,7 +750,7 @@ window.addEventListener('load', function () {
 const formatQtBr = (v) => v != null && !isNaN(v) ? Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
 
 function generateFichaHTML(item, isLast) {
-  const { ra, products, label, implement, machine, operation } = item;
+  const { ra, products, implement, machine, operation } = item;
 
   const formatDate = (dateStr) => {
     if (!dateStr) return '___/___/_____';
@@ -742,8 +759,6 @@ function generateFichaHTML(item, isLast) {
       return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
     } catch {return dateStr;}
   };
-
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(label.qr_data || '')}`;
 
   // Check if it's a pulverização type (show volume de calda)
   const isPulverizacao = (ra.type || '').toUpperCase().includes('PULVER');
@@ -950,45 +965,50 @@ function generateFichaHTML(item, isLast) {
         <div class="safety-text">Foque completamente na sua segurança; sua vida é nosso maior patrimônio.</div>
       </div>
 
-      <!-- Tanques Utilizados -->
-      <div class="tank-section">
-        <div class="section-title">Tanques Utilizados</div>
-        <table class="tank-table">
-          <thead>
-            <tr>
-              <th colspan="4">Risque com X os tanques preparados durante a operação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-            </tr>
-            <tr>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-            </tr>
-            <tr>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-              <td class="tank-cell"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <!-- Preenchimento Manual -->
+      <div class="manual-section">
+        <div class="section-title">Preenchimento Manual</div>
 
-      <!-- QR Code Section -->
-      <div class="qr-section">
-        <img src="${qrUrl}" class="qr-img" alt="QR Code" />
-        <div class="qr-text">
-          <strong>Escaneie para registrar a operação</strong>
-          Após a execução, escaneie o QR Code para abrir<br/>
-          o registro no app AvocadoFlow e preencher os dados da operação.
+        <div class="manual-grid cols-2">
+          <div>
+            <span class="manual-label">Data</span>
+            <div class="manual-box"></div>
+          </div>
+          <div>
+            <span class="manual-label">Operador</span>
+            <div class="manual-box"></div>
+          </div>
+        </div>
+
+        <div class="manual-grid cols-4">
+          <div>
+            <span class="manual-label">Hora inicial</span>
+            <div class="manual-box"></div>
+          </div>
+          <div>
+            <span class="manual-label">Hora final</span>
+            <div class="manual-box"></div>
+          </div>
+          <div>
+            <span class="manual-label">Horímetro inicial</span>
+            <div class="manual-box"></div>
+          </div>
+          <div>
+            <span class="manual-label">Horímetro final</span>
+            <div class="manual-box"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 2mm;">
+          <span class="manual-label">Tanques utilizados <span class="manual-hint">— marque um X em cada tanque preparado</span></span>
+          <div class="tank-grid">
+            ${Array.from({ length: 12 }, (_, i) => `<div class="tank-slot"><span class="tank-num">${i + 1}</span></div>`).join('')}
+          </div>
+        </div>
+
+        <div>
+          <span class="manual-label">Observação</span>
+          <div class="manual-box obs"></div>
         </div>
       </div>
 
