@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { PlusCircle, List, Settings, ClipboardList, UserCircle, Leaf, CalendarRange } from "lucide-react";
+import { PlusCircle, List, Settings, UserCircle, Leaf, CalendarRange } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function BottomNav() {
@@ -13,7 +13,6 @@ export default function BottomNav() {
 
   const NAV_ITEMS = [
     { to: "/registros", icon: List, label: "Registros" },
-    ...(isAdmin ? [{ to: "/planejamento", icon: ClipboardList, label: "Planejar" }] : []),
     ...(isAdmin ? [{ to: "/reuniao", icon: CalendarRange, label: "Reunião" }] : []),
     { to: "/", icon: PlusCircle, label: "Novo", elevated: true },
     ...(isAdmin ? [
