@@ -307,13 +307,28 @@ export default function Recommendations() {
       margin: 2.5mm 0;
       page-break-inside: avoid;
     }
-    .manual-grid {
-      display: grid;
-      gap: 2mm 3mm;
-      margin-bottom: 2mm;
+    .manual-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 2.5mm;
     }
-    .manual-grid.cols-2 { grid-template-columns: 42mm 1fr; }
-    .manual-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .manual-table th {
+      background: #1a7a3a;
+      color: #ffffff;
+      font-size: 7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      text-align: left;
+      padding: 1.6mm 1.8mm;
+      border: 0.4mm solid #1a7a3a;
+    }
+    .manual-table td {
+      height: 14mm;
+      border: 0.4mm solid #c9dcd0;
+      background: #fcfefc;
+    }
     .manual-label {
       display: block;
       font-size: 7.5pt;
@@ -342,21 +357,21 @@ export default function Recommendations() {
     }
     .tank-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.2mm;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 1.8mm;
     }
     .tank-slot {
       position: relative;
-      height: 11mm;
+      height: 15mm;
       border: 0.5mm solid #1a7a3a;
       border-radius: 1.5mm;
       background: #f7fbf8;
     }
     .tank-num {
       position: absolute;
-      top: 0.4mm;
-      left: 0.8mm;
-      font-size: 6.5pt;
+      top: 0.6mm;
+      left: 1.2mm;
+      font-size: 7.5pt;
       font-weight: 800;
       color: #1a7a3a;
     }
@@ -969,40 +984,34 @@ function generateFichaHTML(item, isLast) {
       <div class="manual-section">
         <div class="section-title">Preenchimento Manual</div>
 
-        <div class="manual-grid cols-2">
-          <div>
-            <span class="manual-label">Data</span>
-            <div class="manual-box"></div>
-          </div>
-          <div>
-            <span class="manual-label">Operador</span>
-            <div class="manual-box"></div>
-          </div>
-        </div>
+        <table class="manual-table">
+          <colgroup>
+            <col style="width: 20%" />
+            <col style="width: 26%" />
+            <col style="width: 13.5%" />
+            <col style="width: 13.5%" />
+            <col style="width: 13.5%" />
+            <col style="width: 13.5%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Operador</th>
+              <th>Hora inicial</th>
+              <th>Hora final</th>
+              <th>Horímetro inicial</th>
+              <th>Horímetro final</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${Array.from({ length: 3 }, () => `<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}
+          </tbody>
+        </table>
 
-        <div class="manual-grid cols-4">
-          <div>
-            <span class="manual-label">Hora inicial</span>
-            <div class="manual-box"></div>
-          </div>
-          <div>
-            <span class="manual-label">Hora final</span>
-            <div class="manual-box"></div>
-          </div>
-          <div>
-            <span class="manual-label">Horímetro inicial</span>
-            <div class="manual-box"></div>
-          </div>
-          <div>
-            <span class="manual-label">Horímetro final</span>
-            <div class="manual-box"></div>
-          </div>
-        </div>
-
-        <div style="margin-bottom: 2mm;">
+        <div style="margin-bottom: 2.5mm;">
           <span class="manual-label">Tanques utilizados <span class="manual-hint">— marque um X em cada tanque preparado</span></span>
           <div class="tank-grid">
-            ${Array.from({ length: 12 }, (_, i) => `<div class="tank-slot"><span class="tank-num">${i + 1}</span></div>`).join('')}
+            ${Array.from({ length: 10 }, (_, i) => `<div class="tank-slot"><span class="tank-num">${i + 1}</span></div>`).join('')}
           </div>
         </div>
 
