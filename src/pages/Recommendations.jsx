@@ -478,12 +478,12 @@ export function generateFichaHTML(item, isLast) {
 
   // Products table rows (compacto — quantidade por tanque e tipo ficam na tabela dedicada)
   const productRows = products.map((p, i) => {
-    const paCell = hasPA ? `<td style="text-align: left; font-style: italic; color: #2a6a4a;">${p.active_ingredient || '—'}</td>` : '';
+    const paCell = hasPA ? `<td style="text-align: left; font-style: italic; color: #333;">${p.active_ingredient || '—'}</td>` : '';
     const targetCell = hasTarget ? `<td style="text-align: left; color: #555;">${p.target || '—'}</td>` : '';
 
     return `
       <tr>
-        <td style="width: 6mm; text-align: center; font-weight: 700; color: #1a7a3a;">${i + 1}</td>
+        <td style="width: 6mm; text-align: center; font-weight: 700; color: #000;">${i + 1}</td>
         <td style="width: 46mm;">
           <div class="product-name">${p.product_name || '—'}</div>
           ${p.dose_bula ? `<div style="font-size: 6pt; color: #888; font-weight: 400; margin-top: 0.5mm;">Bula: ${p.dose_bula}${p.unit ? ' ' + p.unit : ''}</div>` : ''}
@@ -580,11 +580,11 @@ export function generateFichaHTML(item, isLast) {
         <div class="ra-info-left">
           <div class="ra-code">RA: ${ra.code || '—'}</div>
           <div class="ra-type">${ra.type || '—'}</div>
-          ${ra.orchard_code ? `<div class="ra-orchard">🌳 Pomar: ${orchardText}</div>` : ''}
+          ${ra.orchard_code ? `<div class="ra-orchard">Pomar: ${orchardText}</div>` : ''}
         </div>
         <div class="ra-info-right">
-          ${ra.date ? `<div class="ra-date">📅 Data prevista: ${formatDate(ra.date)}</div>` : ''}
-          ${operation ? `<div class="ra-date" style="margin-top:1mm;">🔧 ${operation.code} - ${operation.name}</div>` : ''}
+          ${ra.date ? `<div class="ra-date">Data prevista: ${formatDate(ra.date)}</div>` : ''}
+          ${operation ? `<div class="ra-date" style="margin-top:1mm;">${operation.code} - ${operation.name}</div>` : ''}
         </div>
       </div>
 
@@ -727,14 +727,13 @@ export function generateFichaHTML(item, isLast) {
       <!-- Aviso Crítico -->
       ${avisoCritico ? `
       <div class="critical-box">
-        <div class="critical-icon">⚠️</div>
+        <div class="critical-icon">!</div>
         <div class="critical-text">${avisoCritico}</div>
       </div>
       ` : ''}
 
       <!-- Frase de Segurança (fixa em todas as fichas) -->
       <div class="safety-banner">
-        <div class="shield">🛡️</div>
         <div class="safety-text">Foque completamente na sua segurança; sua vida é nosso maior patrimônio.</div>
       </div>
 

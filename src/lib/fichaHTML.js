@@ -1,4 +1,5 @@
 // Documento HTML da Ficha de Aplicação (A4) — usado na impressão em lote e na ficha de exemplo.
+// Layout otimizado para impressão em preto e branco (sem cores).
 
 export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
   return `<!DOCTYPE html>
@@ -9,7 +10,7 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
   <title>Fichas de Aplicação — HP Avocado</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: white; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; }
+    body { background: white; font-family: Arial, Helvetica, sans-serif; color: #000; }
     .ficha-page {
       width: 210mm;
       height: 296mm;
@@ -34,18 +35,18 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid #1a7a3a;
+      border-bottom: 1.2mm solid #000;
       padding-bottom: 1.5mm;
       margin-bottom: 2mm;
     }
-    .header-left { font-size: 13pt; font-weight: 900; color: #1a7a3a; letter-spacing: -0.5px; }
+    .header-left { font-size: 13pt; font-weight: 900; color: #000; letter-spacing: -0.5px; }
     .header-right { text-align: right; }
-    .header-right .title { font-size: 9.5pt; font-weight: 700; color: #333; text-transform: uppercase; }
-    .header-right .subtitle { font-size: 7pt; color: #666; margin-top: 0.5mm; }
+    .header-right .title { font-size: 9.5pt; font-weight: 700; color: #000; text-transform: uppercase; }
+    .header-right .subtitle { font-size: 7pt; color: #444; margin-top: 0.5mm; }
 
     .ra-info-box {
-      background: #f0f7f1;
-      border: 1.5px solid #1a7a3a;
+      background: #f4f4f4;
+      border: 0.6mm solid #000;
       border-radius: 2mm;
       padding: 1.8mm;
       margin-bottom: 1.5mm;
@@ -55,17 +56,17 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
     }
     .ra-info-left { flex: 1; }
     .ra-info-right { text-align: right; }
-    .ra-code { font-size: 10.5pt; font-weight: 900; color: #1a7a3a; margin-bottom: 0.5mm; }
-    .ra-type { font-size: 8pt; font-weight: 600; color: #333; }
-    .ra-orchard { font-size: 7.5pt; color: #555; margin-top: 0.3mm; }
-    .ra-date { font-size: 7.5pt; color: #555; }
+    .ra-code { font-size: 10.5pt; font-weight: 900; color: #000; margin-bottom: 0.5mm; }
+    .ra-type { font-size: 8pt; font-weight: 700; color: #000; }
+    .ra-orchard { font-size: 7.5pt; color: #333; margin-top: 0.3mm; }
+    .ra-date { font-size: 7.5pt; color: #333; }
 
     .section-title {
       font-size: 8.5pt;
       font-weight: 800;
-      color: #1a7a3a;
+      color: #000;
       text-transform: uppercase;
-      border-bottom: 1px solid #ccc;
+      border-bottom: 0.4mm solid #000;
       padding-bottom: 0.8mm;
       margin-top: 2mm;
       margin-bottom: 1mm;
@@ -77,25 +78,25 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       margin-bottom: 2mm;
     }
     .products-table th {
-      background: #1a7a3a;
-      color: white;
+      background: #1a1a1a;
+      color: #fff;
       font-size: 7pt;
       font-weight: 700;
       padding: 1.4mm 1.2mm;
       text-align: left;
-      border: 0.5mm solid #1a7a3a;
+      border: 0.3mm solid #1a1a1a;
     }
     .products-table td {
       font-size: 7pt;
       padding: 1.5mm 1.2mm;
-      border: 0.5mm solid #ddd;
+      border: 0.3mm solid #999;
       vertical-align: top;
     }
-    .products-table tr:nth-child(even) td { background: #f9faf9; }
-    .product-name { font-weight: 700; color: #1a3a1a; }
-    .product-pa { font-style: italic; color: #2a6a4a; }
-    .product-target { color: #555; }
-    .product-carencia { font-weight: 700; color: #c44; font-size: 7.5pt; }
+    .products-table tr:nth-child(even) td { background: #f2f2f2; }
+    .product-name { font-weight: 700; color: #000; }
+    .product-pa { font-style: italic; color: #333; }
+    .product-target { color: #333; }
+    .product-carencia { font-weight: 700; color: #000; font-size: 7.5pt; }
 
     .tank-section {
       margin: 2.5mm 0 3mm;
@@ -103,8 +104,8 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
     }
     .tank-section .section-title {
       font-size: 10pt;
-      color: #0f5c2e;
-      border-bottom: 0.8mm solid #1a7a3a;
+      color: #000;
+      border-bottom: 0.6mm solid #000;
       padding-bottom: 1.2mm;
       margin-bottom: 1.5mm;
     }
@@ -112,31 +113,31 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      border: 0.8mm solid #1a7a3a;
+      border: 0.6mm solid #000;
     }
     .tank-calc-table th {
-      background: #1a7a3a;
-      color: #ffffff;
+      background: #1a1a1a;
+      color: #fff;
       font-size: 9.5pt;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.3px;
       padding: 2.6mm 3mm;
       text-align: left;
-      border: 0.4mm solid #1a7a3a;
+      border: 0.3mm solid #1a1a1a;
     }
     .tank-calc-table td {
       font-size: 10pt;
       padding: 3mm;
-      border: 0.4mm solid #bcd6c4;
+      border: 0.3mm solid #999;
       vertical-align: middle;
-      background: #ffffff;
+      background: #fff;
     }
-    .tank-calc-table tr:nth-child(even) td { background: #f4faf6; }
-    .tank-calc-table .tank-product { font-weight: 800; color: #14351f; }
-    .tank-calc-table .tank-qty { font-size: 13pt; font-weight: 900; color: #1a5599; text-align: center; }
-    .tank-calc-table .tank-tipo { text-align: center; font-weight: 600; color: #333; }
-    .tank-bula { display: block; font-size: 7pt; font-weight: 400; color: #888; margin-top: 0.5mm; }
+    .tank-calc-table tr:nth-child(even) td { background: #f2f2f2; }
+    .tank-calc-table .tank-product { font-weight: 800; color: #000; }
+    .tank-calc-table .tank-qty { font-size: 13pt; font-weight: 900; color: #000; text-align: center; }
+    .tank-calc-table .tank-tipo { text-align: center; font-weight: 600; color: #000; }
+    .tank-bula { display: block; font-size: 7pt; font-weight: 400; color: #555; margin-top: 0.5mm; }
 
     .info-grid {
       display: grid;
@@ -148,29 +149,49 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       font-size: 7.5pt;
       padding: 0.6mm 0;
     }
-    .info-label { font-weight: 700; color: #333; display: block; font-size: 7.5pt; text-transform: uppercase; color: #888; }
-    .info-value { color: #1a1a1a; font-weight: 600; }
+    .info-label { font-weight: 700; display: block; font-size: 7pt; text-transform: uppercase; color: #555; }
+    .info-value { color: #000; font-weight: 700; }
 
     .obs-box {
-      background: #fffde8;
-      border: 0.5mm solid #e0c200;
-      border-radius: 2mm;
+      background: #f4f4f4;
+      border: 0.4mm solid #000;
+      border-left: 1.5mm solid #000;
+      border-radius: 1mm;
       padding: 2mm;
       margin-bottom: 2mm;
       font-size: 7.5pt;
-      color: #555;
+      color: #000;
     }
-    .obs-box strong { color: #333; }
+    .obs-box strong { color: #000; }
 
     .critical-box {
-      background: #fff0f0;
-      border: 0.7mm solid #c33;
+      background: #fff;
+      border: 0.7mm solid #000;
       border-radius: 2mm;
       padding: 1.5mm 2mm;
       margin: 1.2mm 0;
       display: flex;
       align-items: center;
       gap: 2mm;
+    }
+    .critical-icon {
+      flex-shrink: 0;
+      width: 5mm;
+      height: 5mm;
+      border: 0.5mm solid #000;
+      border-radius: 50%;
+      font-size: 9pt;
+      font-weight: 900;
+      line-height: 4.6mm;
+      text-align: center;
+      color: #000;
+    }
+    .critical-text {
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: #000;
+      text-transform: uppercase;
+      line-height: 1.25;
     }
 
     .manual-section {
@@ -184,26 +205,26 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       margin-bottom: 2.5mm;
     }
     .manual-table th {
-      background: #1a7a3a;
-      color: #ffffff;
+      background: #1a1a1a;
+      color: #fff;
       font-size: 7pt;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.2px;
       text-align: left;
       padding: 1.6mm 1.8mm;
-      border: 0.4mm solid #1a7a3a;
+      border: 0.3mm solid #1a1a1a;
     }
     .manual-table td {
       height: 13mm;
-      border: 0.4mm solid #c9dcd0;
-      background: #fcfefc;
+      border: 0.3mm solid #000;
+      background: #fff;
     }
     .manual-label {
       display: block;
       font-size: 7.5pt;
       font-weight: 800;
-      color: #1a7a3a;
+      color: #000;
       text-transform: uppercase;
       letter-spacing: 0.3px;
       margin-bottom: 1mm;
@@ -211,19 +232,19 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
     .manual-hint {
       font-size: 6.5pt;
       font-weight: 600;
-      color: #777;
+      color: #555;
       text-transform: none;
       letter-spacing: 0;
     }
     .manual-box {
       height: 10mm;
-      border: 0.5mm solid #1a7a3a;
-      border-radius: 1.5mm;
-      background: #fcfefc;
+      border: 0.4mm solid #000;
+      border-radius: 1mm;
+      background: #fff;
     }
     .manual-box.obs {
       height: 16mm;
-      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 4.9mm, #d8e6dc 4.9mm, #d8e6dc 5mm);
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 4.9mm, #bbb 4.9mm, #bbb 5mm);
     }
     .tank-grid {
       display: grid;
@@ -233,9 +254,9 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
     .tank-slot {
       position: relative;
       height: 14mm;
-      border: 0.5mm solid #1a7a3a;
-      border-radius: 1.5mm;
-      background: #f7fbf8;
+      border: 0.4mm solid #000;
+      border-radius: 1mm;
+      background: #fff;
     }
     .tank-num {
       position: absolute;
@@ -243,22 +264,11 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       left: 1.2mm;
       font-size: 7.5pt;
       font-weight: 800;
-      color: #1a7a3a;
-    }
-    .critical-icon {
-      font-size: 11pt;
-      flex-shrink: 0;
-    }
-    .critical-text {
-      font-size: 7.5pt;
-      font-weight: 700;
-      color: #c33;
-      text-transform: uppercase;
-      line-height: 1.25;
+      color: #000;
     }
 
     .safety-banner {
-      background: #1a5a2a;
+      background: #000;
       border-radius: 2mm;
       padding: 1.5mm 2mm;
       margin: 1.2mm 0;
@@ -266,10 +276,6 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       align-items: center;
       gap: 2mm;
       page-break-inside: avoid;
-    }
-    .safety-banner .shield {
-      font-size: 11pt;
-      flex-shrink: 0;
     }
     .safety-banner .safety-text {
       font-size: 7.5pt;
@@ -294,39 +300,41 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       padding: 0.15mm 0;
       padding-left: 3.5mm;
       position: relative;
-      color: #333;
+      color: #000;
     }
     .epi-list li::before {
-      content: "🦺";
+      content: "▪";
       position: absolute;
       left: 0;
+      font-weight: 900;
     }
     .lembrete-list li::before {
-      content: "📌";
+      content: "–";
       position: absolute;
       left: 0;
+      font-weight: 900;
     }
     .epi-box {
-      background: #eef5ef;
-      border: 0.5mm solid #1a7a3a;
+      background: #fff;
+      border: 0.4mm solid #000;
       border-radius: 2mm;
       padding: 1.2mm 1.5mm;
     }
     .lembrete-box {
-      background: #f5f5f5;
-      border: 0.5mm solid #bbb;
+      background: #f4f4f4;
+      border: 0.4mm solid #000;
       border-radius: 2mm;
       padding: 1.2mm 1.5mm;
     }
 
     .climate-box {
-      background: #f5f5f5;
-      border: 0.5mm solid #ddd;
+      background: #f4f4f4;
+      border: 0.3mm solid #999;
       border-radius: 2mm;
       padding: 1.2mm 2mm;
       margin-bottom: 1mm;
       font-size: 7pt;
-      color: #555;
+      color: #000;
     }
 
     .footer {
@@ -335,9 +343,9 @@ export function buildFichaDocument(fichasHtml, { autoPrint = true } = {}) {
       left: 12mm;
       right: 12mm;
       font-size: 7pt;
-      color: #999;
+      color: #555;
       text-align: center;
-      border-top: 0.5pt solid #eee;
+      border-top: 0.3mm solid #999;
       padding-top: 2mm;
     }
   </style>
