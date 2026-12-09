@@ -14,6 +14,7 @@ import Recommendations from './pages/Recommendations';
 import Profile from './pages/Profile';
 import DailyMeeting from './pages/DailyMeeting';
 import FichaExemplo from './pages/FichaExemplo';
+import AppLayout from './components/layout/AppLayout';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -41,14 +42,16 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      <Route path="/" element={<NewRecord />} />
-      <Route path="/registros" element={<Records />} />
-      <Route path="/planejamento" element={<Planning />} />
-      <Route path="/recomendacoes" element={<Recommendations />} />
-      <Route path="/admin" element={<AdminGuard><Admin /></AdminGuard>} />
-      <Route path="/reuniao" element={<AdminGuard><DailyMeeting /></AdminGuard>} />
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<NewRecord />} />
+        <Route path="/registros" element={<Records />} />
+        <Route path="/planejamento" element={<Planning />} />
+        <Route path="/recomendacoes" element={<Recommendations />} />
+        <Route path="/admin" element={<AdminGuard><Admin /></AdminGuard>} />
+        <Route path="/reuniao" element={<AdminGuard><DailyMeeting /></AdminGuard>} />
+        <Route path="/perfil" element={<Profile />} />
+      </Route>
       <Route path="/ficha-exemplo" element={<FichaExemplo />} />
-      <Route path="/perfil" element={<Profile />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

@@ -4,7 +4,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Plus, Trash2, Pencil, Leaf, Upload, Loader2, FileSpreadsheet, Search, CheckSquare, Square, X, Layers, Printer, RefreshCw, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { RADetails } from "../components/planning/RASelectorField";
 import RAEditorModal from "../components/planning/RAEditorModal";
@@ -201,15 +200,10 @@ export default function Recommendations() {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-4 py-5 rounded-b-3xl">
-        <div className="max-w-lg mx-auto flex items-center gap-3">
-          <Link to="/">
-            <button className="p-2 rounded-xl hover:bg-white/10 transition-colors">
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-          </Link>
+      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 rounded-b-3xl">
+        <div className="mx-auto w-full max-w-lg md:max-w-[1400px] flex items-center gap-3">
           <div className="flex-1">
-            <h1 className="text-xl font-bold flex items-center gap-2">
+            <h1 className="text-xl md:text-2xl font-bold flex items-center gap-2">
               <Leaf className="w-5 h-5" />
               Recomendações Agronômicas
             </h1>
@@ -218,7 +212,7 @@ export default function Recommendations() {
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 py-4 space-y-4">
+      <div className="mx-auto w-full max-w-lg md:max-w-[1400px] px-4 md:px-8 py-4 space-y-4">
         {/* Search + Actions */}
         <div className="flex gap-2">
           <div className="flex-1 relative">
@@ -333,6 +327,7 @@ export default function Recommendations() {
                 {filtered.every((ra) => selectedIds.has(ra.id)) ? "Desmarcar todas" : `Selecionar todas (${filtered.length})`}
               </button>
           }
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {filtered.map((ra) => {
             const raProducts = productsByRA[ra.id] || [];
             return (
@@ -390,6 +385,7 @@ export default function Recommendations() {
                 </div>);
 
           })}
+          </div>
           </div>
         }
       </div>
