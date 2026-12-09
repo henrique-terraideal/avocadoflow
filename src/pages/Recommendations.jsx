@@ -325,7 +325,7 @@ export default function Recommendations() {
       border: 0.4mm solid #1a7a3a;
     }
     .manual-table td {
-      height: 14mm;
+      height: 13mm;
       border: 0.4mm solid #c9dcd0;
       background: #fcfefc;
     }
@@ -362,7 +362,7 @@ export default function Recommendations() {
     }
     .tank-slot {
       position: relative;
-      height: 15mm;
+      height: 14mm;
       border: 0.5mm solid #1a7a3a;
       border-radius: 1.5mm;
       background: #f7fbf8;
@@ -986,12 +986,12 @@ function generateFichaHTML(item, isLast) {
 
         <table class="manual-table">
           <colgroup>
-            <col style="width: 20%" />
-            <col style="width: 26%" />
-            <col style="width: 13.5%" />
-            <col style="width: 13.5%" />
-            <col style="width: 13.5%" />
-            <col style="width: 13.5%" />
+            <col style="width: 16%" />
+            <col style="width: 18%" />
+            <col style="width: 16.5%" />
+            <col style="width: 16.5%" />
+            <col style="width: 16.5%" />
+            <col style="width: 16.5%" />
           </colgroup>
           <thead>
             <tr>
@@ -1004,7 +1004,7 @@ function generateFichaHTML(item, isLast) {
             </tr>
           </thead>
           <tbody>
-            ${Array.from({ length: 3 }, () => `<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}
+            ${Array.from({ length: 4 }, () => `<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}
           </tbody>
         </table>
 
