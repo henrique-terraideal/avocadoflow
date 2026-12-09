@@ -205,31 +205,31 @@ export default function Recommendations() {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #1a7a3a;
-      padding-bottom: 2mm;
-      margin-bottom: 2.5mm;
+      border-bottom: 2px solid #1a7a3a;
+      padding-bottom: 1.5mm;
+      margin-bottom: 2mm;
     }
-    .header-left { font-size: 16pt; font-weight: 900; color: #1a7a3a; letter-spacing: -0.5px; }
+    .header-left { font-size: 13pt; font-weight: 900; color: #1a7a3a; letter-spacing: -0.5px; }
     .header-right { text-align: right; }
-    .header-right .title { font-size: 11pt; font-weight: 700; color: #333; text-transform: uppercase; }
-    .header-right .subtitle { font-size: 8pt; color: #666; margin-top: 1mm; }
+    .header-right .title { font-size: 9.5pt; font-weight: 700; color: #333; text-transform: uppercase; }
+    .header-right .subtitle { font-size: 7pt; color: #666; margin-top: 0.5mm; }
 
     .ra-info-box {
       background: #f0f7f1;
       border: 1.5px solid #1a7a3a;
       border-radius: 2mm;
-      padding: 2.5mm;
-      margin-bottom: 2mm;
+      padding: 1.8mm;
+      margin-bottom: 1.5mm;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
     }
     .ra-info-left { flex: 1; }
     .ra-info-right { text-align: right; }
-    .ra-code { font-size: 12pt; font-weight: 900; color: #1a7a3a; margin-bottom: 1mm; }
-    .ra-type { font-size: 9pt; font-weight: 600; color: #333; }
-    .ra-orchard { font-size: 8.5pt; color: #555; margin-top: 0.5mm; }
-    .ra-date { font-size: 8.5pt; color: #555; }
+    .ra-code { font-size: 10.5pt; font-weight: 900; color: #1a7a3a; margin-bottom: 0.5mm; }
+    .ra-type { font-size: 8pt; font-weight: 600; color: #333; }
+    .ra-orchard { font-size: 7.5pt; color: #555; margin-top: 0.3mm; }
+    .ra-date { font-size: 7.5pt; color: #555; }
 
     .section-title {
       font-size: 8.5pt;
@@ -237,9 +237,9 @@ export default function Recommendations() {
       color: #1a7a3a;
       text-transform: uppercase;
       border-bottom: 1px solid #ccc;
-      padding-bottom: 1mm;
-      margin-top: 2.5mm;
-      margin-bottom: 1.5mm;
+      padding-bottom: 0.8mm;
+      margin-top: 2mm;
+      margin-bottom: 1mm;
     }
 
     .products-table {
@@ -250,23 +250,23 @@ export default function Recommendations() {
     .products-table th {
       background: #1a7a3a;
       color: white;
-      font-size: 7.5pt;
+      font-size: 8pt;
       font-weight: 700;
-      padding: 1.5mm 1.2mm;
+      padding: 2mm 1.4mm;
       text-align: left;
       border: 0.5mm solid #1a7a3a;
     }
     .products-table td {
-      font-size: 7.5pt;
-      padding: 1.2mm;
+      font-size: 8.5pt;
+      padding: 2.2mm 1.4mm;
       border: 0.5mm solid #ddd;
       vertical-align: top;
     }
     .products-table tr:nth-child(even) td { background: #f9faf9; }
     .product-name { font-weight: 700; color: #1a3a1a; }
-    .product-pa { font-style: italic; color: #2a6a4a; font-size: 7pt; }
-    .product-target { color: #555; font-size: 7pt; }
-    .product-carencia { font-weight: 700; color: #c44; font-size: 7.5pt; }
+    .product-pa { font-style: italic; color: #2a6a4a; font-size: 7.5pt; }
+    .product-target { color: #555; font-size: 7.5pt; }
+    .product-carencia { font-weight: 700; color: #c44; font-size: 8.5pt; }
 
     .info-grid {
       display: grid;
@@ -296,11 +296,11 @@ export default function Recommendations() {
       background: #fff0f0;
       border: 0.7mm solid #c33;
       border-radius: 2mm;
-      padding: 2.5mm;
-      margin: 2mm 0;
+      padding: 1.5mm 2mm;
+      margin: 1.2mm 0;
       display: flex;
       align-items: center;
-      gap: 3mm;
+      gap: 2mm;
     }
 
     .manual-section {
@@ -376,36 +376,36 @@ export default function Recommendations() {
       color: #1a7a3a;
     }
     .critical-icon {
-      font-size: 13pt;
+      font-size: 11pt;
       flex-shrink: 0;
     }
     .critical-text {
-      font-size: 8pt;
+      font-size: 7.5pt;
       font-weight: 700;
       color: #c33;
       text-transform: uppercase;
-      line-height: 1.4;
+      line-height: 1.25;
     }
 
     .safety-banner {
       background: #1a5a2a;
       border-radius: 2mm;
-      padding: 2.5mm;
-      margin: 2mm 0;
+      padding: 1.5mm 2mm;
+      margin: 1.2mm 0;
       display: flex;
       align-items: center;
       gap: 2mm;
       page-break-inside: avoid;
     }
     .safety-banner .shield {
-      font-size: 14pt;
+      font-size: 11pt;
       flex-shrink: 0;
     }
     .safety-banner .safety-text {
-      font-size: 9pt;
+      font-size: 7.5pt;
       font-weight: 800;
       color: #fff;
-      line-height: 1.3;
+      line-height: 1.25;
       letter-spacing: 0.2px;
     }
 
@@ -419,10 +419,10 @@ export default function Recommendations() {
       margin: 0;
     }
     .epi-list li, .lembrete-list li {
-      font-size: 7pt;
-      line-height: 1.25;
-      padding: 0.3mm 0;
-      padding-left: 4mm;
+      font-size: 6.5pt;
+      line-height: 1.15;
+      padding: 0.15mm 0;
+      padding-left: 3.5mm;
       position: relative;
       color: #333;
     }
@@ -440,22 +440,22 @@ export default function Recommendations() {
       background: #eef5ef;
       border: 0.5mm solid #1a7a3a;
       border-radius: 2mm;
-      padding: 1.8mm;
+      padding: 1.2mm 1.5mm;
     }
     .lembrete-box {
       background: #f5f5f5;
       border: 0.5mm solid #bbb;
       border-radius: 2mm;
-      padding: 1.8mm;
+      padding: 1.2mm 1.5mm;
     }
 
     .climate-box {
       background: #f5f5f5;
       border: 0.5mm solid #ddd;
       border-radius: 2mm;
-      padding: 2mm;
-      margin-bottom: 1.5mm;
-      font-size: 7.5pt;
+      padding: 1.2mm 2mm;
+      margin-bottom: 1mm;
+      font-size: 7pt;
       color: #555;
     }
 
@@ -942,7 +942,7 @@ function generateFichaHTML(item, isLast) {
       ` : ''}
 
       ${episList.length > 0 || lembretes ? `
-      <div style="display: flex; gap: 4mm; margin: 1.5mm 0; page-break-inside: avoid;">
+      <div style="display: flex; gap: 3mm; margin: 1mm 0; page-break-inside: avoid;">
         ${episList.length > 0 ? `
         <div style="flex: 1; min-width: 0;">
           <div class="section-title">EPIs Obrigatórios</div>
