@@ -250,23 +250,64 @@ export default function Recommendations() {
     .products-table th {
       background: #1a7a3a;
       color: white;
-      font-size: 8pt;
+      font-size: 7pt;
       font-weight: 700;
-      padding: 2mm 1.4mm;
+      padding: 1.4mm 1.2mm;
       text-align: left;
       border: 0.5mm solid #1a7a3a;
     }
     .products-table td {
-      font-size: 8.5pt;
-      padding: 2.2mm 1.4mm;
+      font-size: 7pt;
+      padding: 1.5mm 1.2mm;
       border: 0.5mm solid #ddd;
       vertical-align: top;
     }
     .products-table tr:nth-child(even) td { background: #f9faf9; }
     .product-name { font-weight: 700; color: #1a3a1a; }
-    .product-pa { font-style: italic; color: #2a6a4a; font-size: 7.5pt; }
-    .product-target { color: #555; font-size: 7.5pt; }
-    .product-carencia { font-weight: 700; color: #c44; font-size: 8.5pt; }
+    .product-pa { font-style: italic; color: #2a6a4a; }
+    .product-target { color: #555; }
+    .product-carencia { font-weight: 700; color: #c44; font-size: 7.5pt; }
+
+    .tank-section {
+      margin: 2.5mm 0 3mm;
+      page-break-inside: avoid;
+    }
+    .tank-section .section-title {
+      font-size: 10pt;
+      color: #0f5c2e;
+      border-bottom: 0.8mm solid #1a7a3a;
+      padding-bottom: 1.2mm;
+      margin-bottom: 1.5mm;
+    }
+    .tank-calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 0.8mm solid #1a7a3a;
+    }
+    .tank-calc-table th {
+      background: #1a7a3a;
+      color: #ffffff;
+      font-size: 9.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 2.6mm 3mm;
+      text-align: left;
+      border: 0.4mm solid #1a7a3a;
+    }
+    .tank-calc-table td {
+      font-size: 10pt;
+      padding: 3mm;
+      border: 0.4mm solid #bcd6c4;
+      vertical-align: middle;
+      background: #ffffff;
+    }
+    .tank-calc-table tr:nth-child(even) td { background: #f4faf6; }
+    .tank-calc-table .tank-product { font-weight: 800; color: #14351f; }
+    .tank-calc-table .tank-qty { font-size: 13pt; font-weight: 900; color: #1a5599; text-align: center; }
+    .tank-calc-table .tank-tipo { text-align: center; font-weight: 600; color: #333; }
+    .tank-bula { display: block; font-size: 7pt; font-weight: 400; color: #888; margin-top: 0.5mm; }
 
     .info-grid {
       display: grid;
@@ -781,39 +822,30 @@ function generateFichaHTML(item, isLast) {
   // Check if any product has active_ingredient or target filled
   const hasPA = products.some((p) => p.active_ingredient && p.active_ingredient.trim());
   const hasTarget = products.some((p) => p.target && p.target.trim());
-  const hasTipoProduto = products.some((p) => p.tipo_produto && p.tipo_produto.trim() && p.tipo_produto !== 'Não se aplica');
-
   // Dynamic column widths based on how many columns are visible
-  const colCount = 7 + (hasPA ? 1 : 0) + (hasTarget ? 1 : 0) + (hasTipoProduto ? 1 : 0);
+  const colCount = 6 + (hasPA ? 1 : 0) + (hasTarget ? 1 : 0);
 
-  // Products table rows
+  const tankCapacity = implement?.tank_capacity_liters || 0;
+  const litersPerHa = ra.liters_per_ha || 1000;
+  const qtyPerTankOf = (p) => tankCapacity && p.dose != null ? (p.dose * (tankCapacity / litersPerHa)).toFixed(3) : null;
+
+  // Products table rows (compacto — quantidade por tanque e tipo ficam na tabela dedicada)
   const productRows = products.map((p, i) => {
-    const tankCapacity = implement?.tank_capacity_liters || 0;
-    const litersPerHa = ra.liters_per_ha || 1000;
-    const qtyPerTank = tankCapacity && p.dose != null ?
-    (p.dose * (tankCapacity / litersPerHa)).toFixed(3) :
-    null;
-
     const paCell = hasPA ? `<td style="text-align: left; font-style: italic; color: #2a6a4a;">${p.active_ingredient || '—'}</td>` : '';
     const targetCell = hasTarget ? `<td style="text-align: left; color: #555;">${p.target || '—'}</td>` : '';
-    const tipoCell = hasTipoProduto ? `<td style="text-align: center; color: #555;">${p.tipo_produto || '—'}</td>` : '';
 
     return `
       <tr>
         <td style="width: 6mm; text-align: center; font-weight: 700; color: #1a7a3a;">${i + 1}</td>
-        <td style="width: 40mm;">
+        <td style="width: 46mm;">
           <div class="product-name">${p.product_name || '—'}</div>
-          ${p.dose_bula ? `<div style="font-size: 6.5pt; color: #888; font-weight: 400; margin-top: 0.5mm;">Bula: ${p.dose_bula}${p.unit ? ' ' + p.unit : ''}</div>` : ''}
+          ${p.dose_bula ? `<div style="font-size: 6pt; color: #888; font-weight: 400; margin-top: 0.5mm;">Bula: ${p.dose_bula}${p.unit ? ' ' + p.unit : ''}</div>` : ''}
         </td>
         ${paCell}
         ${targetCell}
-        ${tipoCell}
         <td style="width: 14mm; text-align: center;">${p.application_mode || 'ÁREA'}</td>
         <td style="width: 16mm; text-align: center; font-weight: 700;">
           ${p.dose != null ? `${formatQtBr(p.dose)}${p.unit ? ' ' + p.unit : ''}${p.application_mode === 'PLANTA' ? '/pl' : '/ha'}` : '—'}
-        </td>
-        <td style="width: 16mm; text-align: center;">
-          ${qtyPerTank ? `<strong style="color: #1a5599;">${formatQtBr(qtyPerTank)}${p.unit ? ' ' + p.unit : ''}</strong>` : '—'}
         </td>
         <td style="width: 14mm; text-align: center;">
           ${p.total_quantity != null ? `${formatQtBr(p.total_quantity)}${p.unit ? ' ' + p.unit : ''}` : '—'}
@@ -821,6 +853,21 @@ function generateFichaHTML(item, isLast) {
         <td style="width: 16mm; text-align: center;">
           ${p.carencia ? `<span class="product-carencia">${p.carencia}</span>` : '—'}
         </td>
+      </tr>
+    `;
+  }).join('');
+
+  // Tabela dedicada de quantidade por tanque
+  const tankRows = products.map((p) => {
+    const qty = qtyPerTankOf(p);
+    return `
+      <tr>
+        <td class="tank-product">
+          ${p.product_name || '—'}
+          ${p.dose_bula ? `<span class="tank-bula">Bula: ${p.dose_bula}${p.unit ? ' ' + p.unit : ''}</span>` : ''}
+        </td>
+        <td class="tank-qty">${qty ? `${formatQtBr(qty)}${p.unit ? ' ' + p.unit : ''}` : '—'}</td>
+        <td class="tank-tipo">${p.tipo_produto || '—'}</td>
       </tr>
     `;
   }).join('');
@@ -902,10 +949,8 @@ function generateFichaHTML(item, isLast) {
             <th style="width: 40mm;">Produto Comercial</th>
             ${hasPA ? '<th style="width: 22mm;">Princípio Ativo</th>' : ''}
             ${hasTarget ? '<th style="width: 18mm;">Alvo</th>' : ''}
-            ${hasTipoProduto ? '<th style="width: 14mm; text-align: center;">Tipo</th>' : ''}
             <th style="width: 14mm; text-align: center;">Modo</th>
             <th style="width: 16mm; text-align: center;">Dose de aplicação</th>
-            <th style="width: 16mm; text-align: center;">Qtd/Tanque</th>
             <th style="width: 14mm; text-align: center;">Total</th>
             <th style="width: 16mm; text-align: center;">Carência</th>
           </tr>
@@ -914,6 +959,30 @@ function generateFichaHTML(item, isLast) {
           ${productRows || `<tr><td colspan="${colCount}" style="text-align:center;color:#999;padding:4mm;">Nenhum produto cadastrado</td></tr>`}
         </tbody>
       </table>
+
+      <!-- Quantidade por tanque (destaque) -->
+      ${products.length > 0 ? `
+      <div class="tank-section">
+        <div class="section-title">Quantidade por Tanque</div>
+        <table class="tank-calc-table">
+          <colgroup>
+            <col style="width: 55%" />
+            <col style="width: 22%" />
+            <col style="width: 23%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Produto Comercial</th>
+              <th style="text-align: center;">Qtd/Tanque</th>
+              <th style="text-align: center;">Tipo</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tankRows}
+          </tbody>
+        </table>
+      </div>
+      ` : ''}
 
       <!-- Machine / Tractor / Implement -->
       ${machineItems.length > 0 ? `
@@ -927,12 +996,6 @@ function generateFichaHTML(item, isLast) {
       <div class="obs-box">${ra.application_observations}</div>
       ` : ''}
 
-      <!-- Climate Conditions -->
-      ${ra.climate_conditions ? `
-      <div class="section-title">Condições Climáticas Ideais</div>
-      <div class="climate-box">${ra.climate_conditions}</div>
-      ` : ''}
-
       <!-- Product-specific observations -->
       ${products.some((p) => p.obs) ? `
       <div class="section-title">Observações dos Produtos</div>
@@ -940,45 +1003,6 @@ function generateFichaHTML(item, isLast) {
         ${products.filter((p) => p.obs).map((p) => `<strong>${p.product_name}:</strong> ${p.obs}`).join('<br/>')}
       </div>
       ` : ''}
-
-      ${episList.length > 0 || lembretes ? `
-      <div style="display: flex; gap: 3mm; margin: 1mm 0; page-break-inside: avoid;">
-        ${episList.length > 0 ? `
-        <div style="flex: 1; min-width: 0;">
-          <div class="section-title">EPIs Obrigatórios</div>
-          <div class="epi-box">
-            <ul class="epi-list">
-              ${episList.map((e) => `<li>${e}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-        ` : ''}
-        ${lembretes ? `
-        <div style="flex: 1; min-width: 0;">
-          <div class="section-title">Lembretes</div>
-          <div class="lembrete-box">
-            <ul class="lembrete-list">
-              ${lembretes.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => `<li>${l}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-        ` : ''}
-      </div>
-      ` : ''}
-
-      <!-- Aviso Crítico -->
-      ${avisoCritico ? `
-      <div class="critical-box">
-        <div class="critical-icon">⚠️</div>
-        <div class="critical-text">${avisoCritico}</div>
-      </div>
-      ` : ''}
-
-      <!-- Frase de Segurança (fixa em todas as fichas) -->
-      <div class="safety-banner">
-        <div class="shield">🛡️</div>
-        <div class="safety-text">Foque completamente na sua segurança; sua vida é nosso maior patrimônio.</div>
-      </div>
 
       <!-- Preenchimento Manual -->
       <div class="manual-section">
@@ -1019,6 +1043,51 @@ function generateFichaHTML(item, isLast) {
           <span class="manual-label">Observação</span>
           <div class="manual-box obs"></div>
         </div>
+      </div>
+
+      <!-- Climate Conditions -->
+      ${ra.climate_conditions ? `
+      <div class="section-title">Condições Climáticas Ideais</div>
+      <div class="climate-box">${ra.climate_conditions}</div>
+      ` : ''}
+
+      ${episList.length > 0 || lembretes ? `
+      <div style="display: flex; gap: 3mm; margin: 1mm 0; page-break-inside: avoid;">
+        ${episList.length > 0 ? `
+        <div style="flex: 1; min-width: 0;">
+          <div class="section-title">EPIs Obrigatórios</div>
+          <div class="epi-box">
+            <ul class="epi-list">
+              ${episList.map((e) => `<li>${e}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        ` : ''}
+        ${lembretes ? `
+        <div style="flex: 1; min-width: 0;">
+          <div class="section-title">Lembretes</div>
+          <div class="lembrete-box">
+            <ul class="lembrete-list">
+              ${lembretes.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => `<li>${l}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        ` : ''}
+      </div>
+      ` : ''}
+
+      <!-- Aviso Crítico -->
+      ${avisoCritico ? `
+      <div class="critical-box">
+        <div class="critical-icon">⚠️</div>
+        <div class="critical-text">${avisoCritico}</div>
+      </div>
+      ` : ''}
+
+      <!-- Frase de Segurança (fixa em todas as fichas) -->
+      <div class="safety-banner">
+        <div class="shield">🛡️</div>
+        <div class="safety-text">Foque completamente na sua segurança; sua vida é nosso maior patrimônio.</div>
       </div>
 
       <!-- Footer -->
