@@ -33,7 +33,7 @@ export default function AppShell() {
         <Sidebar admin={admin} user={user} recolhida={recolhida} onToggle={alternarSidebar} />
 
         <div className="flex-1 min-w-0 flex flex-col">
-          <TopBar admin={admin} user={user} />
+          <TopBar admin={admin} user={user} recolhida={recolhida} />
           <main className="flex-1 pb-24 md:pb-10">
             <Outlet />
           </main>

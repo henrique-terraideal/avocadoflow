@@ -135,7 +135,7 @@ export default function PendingRecords({ operatorId, isAdmin, operators, operati
 
     setOpenLabel(null);
     if (keepPending) {
-      navigate("/");
+      navigate("/registrar");
     } else if (mergedDetails.ra_id) {
       setRaDetailId(mergedDetails.ra_id);
     }

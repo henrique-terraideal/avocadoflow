@@ -11,10 +11,10 @@ import {
 
 // Destinos principais de operação
 export const NAV_PRINCIPAL = [
-  { to: "/", label: "Registrar", icon: ClipboardList },
+  { to: "/", label: "Reunião Diária", icon: CalendarRange, adminOnly: true },
+  { to: "/registrar", label: "Registrar", icon: ClipboardList },
   { to: "/registros", label: "Registros", icon: List },
   { to: "/planejamento", label: "Planejamento", icon: CalendarDays },
-  { to: "/reuniao", label: "Reunião Diária", icon: CalendarRange, adminOnly: true },
   { to: "/recomendacoes", label: "Recomendações", icon: Leaf, adminOnly: true },
 ];
 
@@ -25,10 +25,10 @@ export const NAV_SECUNDARIA = [
 ];
 
 export const TITULOS_ROTAS = {
-  "/": "Novo Registro",
+  "/": "Reunião Diária",
+  "/registrar": "Novo Registro",
   "/registros": "Registros",
   "/planejamento": "Planejamento",
-  "/reuniao": "Reunião Diária",
   "/recomendacoes": "Recomendações Agronômicas",
   "/perfil": "Meu Perfil",
   "/ajuda": "Central de Ajuda",

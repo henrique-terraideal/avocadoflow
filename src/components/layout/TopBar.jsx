@@ -6,7 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 import { tituloDaRota } from "@/lib/navegacao";
 import { rotuloPerfil } from "@/lib/permissoes";
 
-export default function TopBar({ user }) {
+export default function TopBar({ user, recolhida = false }) {
   const { pathname } = useLocation();
   const titulo = tituloDaRota(pathname);
   const inicial = user?.full_name?.[0]?.toUpperCase();
@@ -40,11 +40,25 @@ export default function TopBar({ user }) {
 
       {/* Desktop */}
       <div className="hidden md:flex h-14 px-8 items-center gap-4">
+        {/* Menu recolhido: a marca assume o cabeçalho */}
+        {recolhida && (
+          <>
+            <Link to="/" title="Reunião Diária" className="flex items-center shrink-0">
+              <LogoBravo height={22} />
+            </Link>
+            <span className="h-6 w-px bg-border shrink-0" />
+          </>
+        )}
+
         <nav aria-label="Trilha de navegação" className="flex items-center gap-2 min-w-0">
-          <Link to="/" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors">
-            Harvest Track Go
-          </Link>
-          <span className="text-muted-foreground/40">/</span>
+          {!recolhida && (
+            <>
+              <Link to="/" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors">
+                Harvest Track Go
+              </Link>
+              <span className="text-muted-foreground/40">/</span>
+            </>
+          )}
           <h1 className="font-heading text-lg font-bold tracking-tight text-foreground truncate">
             {titulo}
           </h1>

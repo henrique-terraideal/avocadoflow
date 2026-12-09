@@ -34,14 +34,13 @@ export default function Sidebar({ admin, recolhida, onToggle }) {
         recolhida ? "md:w-[84px]" : "md:w-[264px]"
       }`}
     >
-      <div className={`flex items-center h-16 border-b border-border ${recolhida ? "justify-center px-2" : "px-4"}`}>
-        <Link to="/" className="flex items-center min-w-0">
-          {recolhida ? (
-            <span className="text-brand font-heading font-bold text-2xl">B!</span>
-          ) : (
+      {/* Recolhido, a marca sai do menu e passa a viver no cabeçalho */}
+      <div className={`flex items-center h-14 border-b border-border ${recolhida ? "" : "px-4"}`}>
+        {!recolhida && (
+          <Link to="/" className="flex items-center min-w-0" title="Reunião Diária">
             <LogoBravo height={22} />
-          )}
-        </Link>
+          </Link>
+        )}
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">

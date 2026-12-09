@@ -14,7 +14,7 @@ import AdminGuard from './components/admin/AdminGuard';
 import Planning from './pages/Planning';
 import Recommendations from './pages/Recommendations';
 import Profile from './pages/Profile';
-import DailyMeeting from './pages/DailyMeeting';
+import HomeRoute from './components/HomeRoute';
 import FichaExemplo from './pages/FichaExemplo';
 import AppShell from './components/layout/AppShell';
 
@@ -45,13 +45,14 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route path="/" element={<NewRecord />} />
+        <Route path="/" element={<HomeRoute />} />
+        <Route path="/registrar" element={<NewRecord />} />
         <Route path="/registros" element={<Records />} />
         <Route path="/planejamento" element={<Planning />} />
         <Route path="/recomendacoes" element={<Recommendations />} />
         <Route path="/configuracoes" element={<AdminGuard><Configuracoes /></AdminGuard>} />
         <Route path="/admin" element={<Navigate to="/configuracoes" replace />} />
-        <Route path="/reuniao" element={<AdminGuard><DailyMeeting /></AdminGuard>} />
+        <Route path="/reuniao" element={<Navigate to="/" replace />} />
         <Route path="/perfil" element={<Profile />} />
         <Route path="/ajuda" element={<Ajuda />} />
       </Route>
