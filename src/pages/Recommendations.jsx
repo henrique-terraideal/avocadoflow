@@ -531,16 +531,21 @@ window.addEventListener('load', function () {
     if (!content) return;
     var avail = page.clientHeight - (footer ? footer.offsetHeight + 14 : 0);
     var scale = 1;
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 5; i++) {
       var h = content.offsetHeight;
       if (h <= avail) break;
-      scale = Math.max(0.2, scale * (avail / h) * 0.985);
-      content.style.transform = 'scale(' + scale + ')';
+      scale = Math.max(0.4, avail / h);
       content.style.width = (210 / scale).toFixed(2) + 'mm';
+      content.style.transform = 'scale(' + scale + ')';
     }
-    if (scale < 1) content.style.transform = 'scale(' + scale + ')';
+    var finalH = content.offsetHeight;
+    if (finalH * scale > avail) {
+      scale = Math.max(0.25, avail / finalH);
+      content.style.width = (210 / scale).toFixed(2) + 'mm';
+      content.style.transform = 'scale(' + scale + ')';
+    }
   });
-  setTimeout(function () { window.print(); }, 250);
+  setTimeout(function () { window.print(); }, 300);
 });
 <\/script>
 </body>
