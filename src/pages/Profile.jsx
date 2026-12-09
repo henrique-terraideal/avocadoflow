@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, LogOut, Save, User, Loader2, RefreshCw } from "lucide-react";
-import { Link } from "react-router-dom";
+import { LogOut, Save, User, Loader2, RefreshCw } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import BottomNav from "../components/field/BottomNav";
 
@@ -33,21 +32,16 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="bg-primary text-primary-foreground px-4 py-5 rounded-b-3xl">
-        <div className="max-w-lg mx-auto flex items-center gap-3">
-          <Link to="/">
-            <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-white/10">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-          </Link>
+      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 rounded-b-3xl">
+        <div className="mx-auto w-full max-w-lg md:max-w-2xl flex items-center gap-3">
           <div>
-            <h1 className="text-xl font-bold">Meu Perfil</h1>
+            <h1 className="text-xl md:text-2xl font-bold">Meu Perfil</h1>
             <p className="text-primary-foreground/70 text-sm">Edite suas informações</p>
           </div>
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 py-8 space-y-6">
+      <div className="mx-auto w-full max-w-lg md:max-w-2xl px-4 md:px-8 py-8 space-y-6">
         {/* Avatar */}
         <div className="flex flex-col items-center gap-3">
           <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-3xl font-bold">

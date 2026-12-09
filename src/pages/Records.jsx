@@ -3,8 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Calendar, User, Wrench, TreePine, Clock, ArrowLeft, Trash2, Leaf } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Calendar, User, Wrench, TreePine, Clock, Trash2, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import BottomNav from "../components/field/BottomNav";
@@ -97,21 +96,16 @@ export default function Records() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="bg-primary text-primary-foreground px-4 py-5 rounded-b-3xl">
-        <div className="max-w-lg mx-auto flex items-center gap-3">
-          <Link to="/">
-            <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-white/10">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-          </Link>
+      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 rounded-b-3xl">
+        <div className="mx-auto w-full max-w-lg md:max-w-[1400px] flex items-center gap-3">
           <div>
-            <h1 className="text-xl font-bold">Registros</h1>
+            <h1 className="text-xl md:text-2xl font-bold">Registros</h1>
             <p className="text-primary-foreground/70 text-sm">{records.length} registros</p>
           </div>
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 py-6 space-y-6">
+      <div className="mx-auto w-full max-w-lg md:max-w-[1400px] px-4 md:px-8 py-6 space-y-6">
         {!isLoading && records.length > 0 && (
           <RecordsFilterBar
             search={search}
@@ -152,7 +146,7 @@ export default function Records() {
                     }
                   })()}
                 </h3>
-                <div className="space-y-3">
+                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                   {items.map((record) => (
                     <div
                       key={record.id}

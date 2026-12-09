@@ -362,10 +362,10 @@ export default function NewRecord() {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-4 py-5 pb-8 rounded-b-3xl">
-        <div className="max-w-lg mx-auto flex items-center justify-between">
+      <div className="bg-primary text-primary-foreground px-4 md:px-8 py-5 pb-8 rounded-b-3xl">
+        <div className="mx-auto w-full max-w-lg md:max-w-2xl flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold tracking-tight">BRAVO!</h1>
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Boletim de Serviços</h1>
             <p className="text-primary-foreground/70 text-sm">
               {selectedOperator ? `Olá, ${selectedOperator.name.split(" ")[0]}` : "Boletim de Serviços"}
             </p>
@@ -382,7 +382,7 @@ export default function NewRecord() {
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 -mt-3 space-y-4">
+      <div className="mx-auto w-full max-w-lg md:max-w-2xl px-4 -mt-3 space-y-4">
         {/* Seletor (operador admin + atividades) */}
         <div className="bg-card rounded-2xl shadow-lg border border-border p-3">
           {loadingOperators && !selectedOperator ? (

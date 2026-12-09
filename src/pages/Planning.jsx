@@ -353,9 +353,9 @@ export default function Planning() {
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
       <div className="bg-primary text-primary-foreground px-4 py-5 rounded-b-3xl">
-        <div className="max-w-lg mx-auto flex items-center justify-between">
+        <div className="mx-auto w-full max-w-lg md:max-w-5xl flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold">Planejamento</h1>
+            <h1 className="text-xl md:text-2xl font-bold">Planejamento</h1>
             <p className="text-primary-foreground/70 text-sm">Crie etiquetas para impressão</p>
           </div>
           {selectedIds.size > 0 && (
@@ -374,7 +374,7 @@ export default function Planning() {
       </div>
 
       {/* Filtro de data */}
-      <div className="max-w-lg mx-auto px-4 pt-4">
+      <div className="mx-auto w-full max-w-lg md:max-w-5xl px-4 md:px-8 pt-4">
         <div className="flex items-center justify-between bg-card border border-border rounded-2xl px-3 py-2 shadow-sm">
           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setSelectedDate(subDays(new Date(selectedDate + "T12:00:00"), 1).toISOString().split("T")[0])}>
             <ChevronLeft className="w-4 h-4" />
@@ -389,7 +389,7 @@ export default function Planning() {
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 py-4 space-y-3">
+      <div className="mx-auto w-full max-w-lg md:max-w-5xl px-4 md:px-8 py-4 space-y-3">
         {/* Selecionar todas */}
         {labels.length > 0 && (
           <div className="flex items-center justify-between">

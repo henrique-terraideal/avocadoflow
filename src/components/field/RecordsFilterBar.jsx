@@ -17,7 +17,7 @@ export default function RecordsFilterBar({ search, setSearch, selectedDate, setS
   };
 
   return (
-    <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm space-y-2.5 pt-1 pb-3">
+    <div className="sticky top-14 md:top-16 z-10 bg-background/95 backdrop-blur-sm space-y-2.5 pt-1 pb-3">
       {/* Busca */}
       <div className="relative">
         <Search className="absolute left-3 top-2.5 w-4 h-4 text-muted-foreground" />
